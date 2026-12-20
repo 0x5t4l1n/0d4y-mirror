@@ -13,6 +13,206 @@
       "title": "New mirror: w4nn4d13.0d4y.dev",
       "content_text": "w4nn4d13: Security research, vulnerability write-ups and CVE disclosures. Read-only copy of https://w4nn4d13.in/.",
       "date_published": "2026-12-20T00:00:00Z"
+    },
+    {
+      "id": "mirror:advisory-w4nn4d13.0d4y.dev",
+      "url": "https://advisory-w4nn4d13.0d4y.dev/",
+      "external_url": "https://advisory.w4nn4d13.in/",
+      "title": "New mirror: advisory-w4nn4d13.0d4y.dev",
+      "content_text": "advisory: CVE disclosures, security advisories and patches. Read-only copy of https://advisory.w4nn4d13.in/.",
+      "date_published": "2026-12-20T00:00:00Z"
+    },
+    {
+      "id": "mirror:attackgraph-w4nn4d13.0d4y.dev",
+      "url": "https://attackgraph-w4nn4d13.0d4y.dev/",
+      "external_url": "https://attackgraph.w4nn4d13.in/",
+      "title": "New mirror: attackgraph-w4nn4d13.0d4y.dev",
+      "content_text": "attackgraph: AttackGraph maps web application structure into an interactive graph. Read-only copy of https://attackgraph.w4nn4d13.in/.",
+      "date_published": "2026-12-20T00:00:00Z"
+    },
+    {
+      "id": "mirror:aurhub-w4nn4d13.0d4y.dev",
+      "url": "https://aurhub-w4nn4d13.0d4y.dev/",
+      "external_url": "https://aurhub.w4nn4d13.in/",
+      "title": "New mirror: aurhub-w4nn4d13.0d4y.dev",
+      "content_text": "aurhub: Documentation for AURHub (ArchStore), a security-aware graphical package browser for Arch Linux official. Read-only copy of https://aurhub.w4nn4d13.in/.",
+      "date_published": "2026-12-20T00:00:00Z"
+    },
+    {
+      "id": "mirror:burpai-w4nn4d13.0d4y.dev",
+      "url": "https://burpai-w4nn4d13.0d4y.dev/",
+      "external_url": "https://burpai.w4nn4d13.in/",
+      "title": "New mirror: burpai-w4nn4d13.0d4y.dev",
+      "content_text": "burpai: BurpAI adds a tab to Burp Suite that sends a request and response to an AI model and lists likely. Read-only copy of https://burpai.w4nn4d13.in/.",
+      "date_published": "2026-12-20T00:00:00Z"
+    },
+    {
+      "id": "mirror:cms-w4nn4d13.0d4y.dev",
+      "url": "https://cms-w4nn4d13.0d4y.dev/",
+      "external_url": "https://cms.w4nn4d13.in/",
+      "title": "New mirror: cms-w4nn4d13.0d4y.dev",
+      "content_text": "cms: A minimalist, Git-based Markdown publishing system. Read-only copy of https://cms.w4nn4d13.in/.",
+      "date_published": "2026-12-20T00:00:00Z"
+    },
+    {
+      "id": "mirror:cvedocs-w4nn4d13.0d4y.dev",
+      "url": "https://cvedocs-w4nn4d13.0d4y.dev/",
+      "external_url": "https://cvedocs.w4nn4d13.in/",
+      "title": "New mirror: cvedocs-w4nn4d13.0d4y.dev",
+      "content_text": "cvedocs: CVEDocs: documentation for CVE write-ups. Read-only copy of https://cvedocs.w4nn4d13.in/.",
+      "date_published": "2026-12-20T00:00:00Z"
+    },
+    {
+      "id": "mirror:cve-2026-117425-w4nn4d13.0d4y.dev",
+      "url": "https://cve-2026-117425-w4nn4d13.0d4y.dev/",
+      "external_url": "https://cve-2026-117425.w4nn4d13.in/",
+      "title": "New mirror: cve-2026-117425-w4nn4d13.0d4y.dev",
+      "content_text": "cve-2026-117425: CVEDocs page for CVE-2026-117425. Read-only copy of https://cve-2026-117425.w4nn4d13.in/.",
+      "date_published": "2026-12-20T00:00:00Z"
+    },
+    {
+      "id": "mirror:cve-2026-150447-w4nn4d13.0d4y.dev",
+      "url": "https://cve-2026-150447-w4nn4d13.0d4y.dev/",
+      "external_url": "https://cve-2026-150447.w4nn4d13.in/",
+      "title": "New mirror: cve-2026-150447-w4nn4d13.0d4y.dev",
+      "content_text": "cve-2026-150447: CVEDocs page for CVE-2026-150447. Read-only copy of https://cve-2026-150447.w4nn4d13.in/.",
+      "date_published": "2026-12-20T00:00:00Z"
+    },
+    {
+      "id": "mirror:cve-2026-19412-w4nn4d13.0d4y.dev",
+      "url": "https://cve-2026-19412-w4nn4d13.0d4y.dev/",
+      "external_url": "https://cve-2026-19412.w4nn4d13.in/",
+      "title": "New mirror: cve-2026-19412-w4nn4d13.0d4y.dev",
+      "content_text": "cve-2026-19412: CVEDocs page for CVE-2026-19412. Read-only copy of https://cve-2026-19412.w4nn4d13.in/.",
+      "date_published": "2026-12-20T00:00:00Z"
+    },
+    {
+      "id": "mirror:cve-2026-29905-w4nn4d13.0d4y.dev",
+      "url": "https://cve-2026-29905-w4nn4d13.0d4y.dev/",
+      "external_url": "https://cve-2026-29905.w4nn4d13.in/",
+      "title": "New mirror: cve-2026-29905-w4nn4d13.0d4y.dev",
+      "content_text": "cve-2026-29905: CVEDocs page for CVE-2026-29905. Read-only copy of https://cve-2026-29905.w4nn4d13.in/.",
+      "date_published": "2026-12-20T00:00:00Z"
+    },
+    {
+      "id": "mirror:cve-2026-30081-w4nn4d13.0d4y.dev",
+      "url": "https://cve-2026-30081-w4nn4d13.0d4y.dev/",
+      "external_url": "https://cve-2026-30081.w4nn4d13.in/",
+      "title": "New mirror: cve-2026-30081-w4nn4d13.0d4y.dev",
+      "content_text": "cve-2026-30081: CVEDocs page for CVE-2026-30081. Read-only copy of https://cve-2026-30081.w4nn4d13.in/.",
+      "date_published": "2026-12-20T00:00:00Z"
+    },
+    {
+      "id": "mirror:cve-2026-41037-w4nn4d13.0d4y.dev",
+      "url": "https://cve-2026-41037-w4nn4d13.0d4y.dev/",
+      "external_url": "https://cve-2026-41037.w4nn4d13.in/",
+      "title": "New mirror: cve-2026-41037-w4nn4d13.0d4y.dev",
+      "content_text": "cve-2026-41037: CVEDocs page for CVE-2026-41037. Read-only copy of https://cve-2026-41037.w4nn4d13.in/.",
+      "date_published": "2026-12-20T00:00:00Z"
+    },
+    {
+      "id": "mirror:cve-2026-41039-w4nn4d13.0d4y.dev",
+      "url": "https://cve-2026-41039-w4nn4d13.0d4y.dev/",
+      "external_url": "https://cve-2026-41039.w4nn4d13.in/",
+      "title": "New mirror: cve-2026-41039-w4nn4d13.0d4y.dev",
+      "content_text": "cve-2026-41039: CVEDocs page for CVE-2026-41039. Read-only copy of https://cve-2026-41039.w4nn4d13.in/.",
+      "date_published": "2026-12-20T00:00:00Z"
+    },
+    {
+      "id": "mirror:cve-2026-42290-w4nn4d13.0d4y.dev",
+      "url": "https://cve-2026-42290-w4nn4d13.0d4y.dev/",
+      "external_url": "https://cve-2026-42290.w4nn4d13.in/",
+      "title": "New mirror: cve-2026-42290-w4nn4d13.0d4y.dev",
+      "content_text": "cve-2026-42290: CVEDocs page for CVE-2026-42290. Read-only copy of https://cve-2026-42290.w4nn4d13.in/.",
+      "date_published": "2026-12-20T00:00:00Z"
+    },
+    {
+      "id": "mirror:cve-2026-45152-w4nn4d13.0d4y.dev",
+      "url": "https://cve-2026-45152-w4nn4d13.0d4y.dev/",
+      "external_url": "https://cve-2026-45152.w4nn4d13.in/",
+      "title": "New mirror: cve-2026-45152-w4nn4d13.0d4y.dev",
+      "content_text": "cve-2026-45152: CVEDocs page for CVE-2026-45152. Read-only copy of https://cve-2026-45152.w4nn4d13.in/.",
+      "date_published": "2026-12-20T00:00:00Z"
+    },
+    {
+      "id": "mirror:cve-2026-55061-w4nn4d13.0d4y.dev",
+      "url": "https://cve-2026-55061-w4nn4d13.0d4y.dev/",
+      "external_url": "https://cve-2026-55061.w4nn4d13.in/",
+      "title": "New mirror: cve-2026-55061-w4nn4d13.0d4y.dev",
+      "content_text": "cve-2026-55061: CVEDocs page for CVE-2026-55061. Read-only copy of https://cve-2026-55061.w4nn4d13.in/.",
+      "date_published": "2026-12-20T00:00:00Z"
+    },
+    {
+      "id": "mirror:cve-2026-55062-w4nn4d13.0d4y.dev",
+      "url": "https://cve-2026-55062-w4nn4d13.0d4y.dev/",
+      "external_url": "https://cve-2026-55062.w4nn4d13.in/",
+      "title": "New mirror: cve-2026-55062-w4nn4d13.0d4y.dev",
+      "content_text": "cve-2026-55062: CVEDocs page for CVE-2026-55062. Read-only copy of https://cve-2026-55062.w4nn4d13.in/.",
+      "date_published": "2026-12-20T00:00:00Z"
+    },
+    {
+      "id": "mirror:cve-2026-59924-w4nn4d13.0d4y.dev",
+      "url": "https://cve-2026-59924-w4nn4d13.0d4y.dev/",
+      "external_url": "https://cve-2026-59924.w4nn4d13.in/",
+      "title": "New mirror: cve-2026-59924-w4nn4d13.0d4y.dev",
+      "content_text": "cve-2026-59924: CVEDocs page for CVE-2026-59924. Read-only copy of https://cve-2026-59924.w4nn4d13.in/.",
+      "date_published": "2026-12-20T00:00:00Z"
+    },
+    {
+      "id": "mirror:cve-2026-9506-w4nn4d13.0d4y.dev",
+      "url": "https://cve-2026-9506-w4nn4d13.0d4y.dev/",
+      "external_url": "https://cve-2026-9506.w4nn4d13.in/",
+      "title": "New mirror: cve-2026-9506-w4nn4d13.0d4y.dev",
+      "content_text": "cve-2026-9506: CVEDocs page for CVE-2026-9506. Read-only copy of https://cve-2026-9506.w4nn4d13.in/.",
+      "date_published": "2026-12-20T00:00:00Z"
+    },
+    {
+      "id": "mirror:evergreen-w4nn4d13.0d4y.dev",
+      "url": "https://evergreen-w4nn4d13.0d4y.dev/",
+      "external_url": "https://evergreen.w4nn4d13.in/",
+      "title": "New mirror: evergreen-w4nn4d13.0d4y.dev",
+      "content_text": "evergreen: An infinite, procedurally generated living forest. Read-only copy of https://evergreen.w4nn4d13.in/.",
+      "date_published": "2026-12-20T00:00:00Z"
+    },
+    {
+      "id": "mirror:exectrace-w4nn4d13.0d4y.dev",
+      "url": "https://exectrace-w4nn4d13.0d4y.dev/",
+      "external_url": "https://exectrace.w4nn4d13.in/",
+      "title": "New mirror: exectrace-w4nn4d13.0d4y.dev",
+      "content_text": "exectrace: ExecuTrace is a Python CLI that records the terminal commands and file changes of a session as a workflow. Read-only copy of https://exectrace.w4nn4d13.in/.",
+      "date_published": "2026-12-20T00:00:00Z"
+    },
+    {
+      "id": "mirror:kernvigil-w4nn4d13.0d4y.dev",
+      "url": "https://kernvigil-w4nn4d13.0d4y.dev/",
+      "external_url": "https://kernvigil.w4nn4d13.in/",
+      "title": "New mirror: kernvigil-w4nn4d13.0d4y.dev",
+      "content_text": "kernvigil: Open-source endpoint monitoring. Read-only copy of https://kernvigil.w4nn4d13.in/.",
+      "date_published": "2026-12-20T00:00:00Z"
+    },
+    {
+      "id": "mirror:openlearnx-w4nn4d13.0d4y.dev",
+      "url": "https://openlearnx-w4nn4d13.0d4y.dev/",
+      "external_url": "https://openlearnx.w4nn4d13.in/",
+      "title": "New mirror: openlearnx-w4nn4d13.0d4y.dev",
+      "content_text": "openlearnx: Documentation for OpenLearnX, the open-source learning and assessment platform with adaptive quizzes. Read-only copy of https://openlearnx.w4nn4d13.in/.",
+      "date_published": "2026-12-20T00:00:00Z"
+    },
+    {
+      "id": "mirror:usbguard-w4nn4d13.0d4y.dev",
+      "url": "https://usbguard-w4nn4d13.0d4y.dev/",
+      "external_url": "https://usbguard.w4nn4d13.in/",
+      "title": "New mirror: usbguard-w4nn4d13.0d4y.dev",
+      "content_text": "usbguard: A read-only Model Context Protocol server that lets AI agents inspect USBGuard devices, audit policy and. Read-only copy of https://usbguard.w4nn4d13.in/.",
+      "date_published": "2026-12-20T00:00:00Z"
+    },
+    {
+      "id": "mirror:yalios-w4nn4d13.0d4y.dev",
+      "url": "https://yalios-w4nn4d13.0d4y.dev/",
+      "external_url": "https://yalios.w4nn4d13.in/",
+      "title": "New mirror: yalios-w4nn4d13.0d4y.dev",
+      "content_text": "yalios: YaliOS: a minimal no_std Rust x86_64 operating system. Build it, boot it in QEMU, run it in Docker, and read. Read-only copy of https://yalios.w4nn4d13.in/.",
+      "date_published": "2026-12-20T00:00:00Z"
     }
   ]
 }

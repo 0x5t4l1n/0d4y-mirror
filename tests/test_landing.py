@@ -62,10 +62,12 @@ class Site(unittest.TestCase):
     def test_feeds_list_the_live_mirror_and_parse(self):
         import xml.etree.ElementTree as ET
         items = ET.parse(os.path.join(ROOT, "feed.xml")).getroot().findall("./channel/item")
-        self.assertEqual([i.findtext("link") for i in items], ["https://w4nn4d13.0d4y.dev/"])
+        live = sorted("https://%s/" % m["host"] for m in MIRRORS if m["status"] == "active")
+        self.assertEqual(sorted(i.findtext("link") for i in items), live)
         jf = json.loads(read("feed.json"))
         self.assertEqual(jf["version"], "https://jsonfeed.org/version/1.1")
-        self.assertEqual((jf["items"][0]["url"], jf["items"][0]["external_url"]), ("https://w4nn4d13.0d4y.dev/", "https://w4nn4d13.in/"))
+        self.assertIn(("https://w4nn4d13.0d4y.dev/", "https://w4nn4d13.in/"), [(i["url"], i["external_url"]) for i in jf["items"]])
+        self.assertEqual(len(jf["items"]), len([m for m in MIRRORS if m["status"] == "active"]))
         for html in PAGES.values():
             self.assertIn('href="/feed.xml"', html)
             self.assertIn('href="/feed.json"', html)

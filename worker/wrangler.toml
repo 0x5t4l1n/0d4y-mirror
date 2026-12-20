@@ -25,7 +25,7 @@ bucket_name = "0d4y-mirror-snapshots"
 # Takedown list. Key: deny:<upstream_host><path>  or  deny:<upstream_host><prefix>/*   Value: {"status":410,"reason":"..."}
 [[kv_namespaces]]
 binding = "SUPPRESSIONS"
-id = "REPLACE_WITH_KV_NAMESPACE_ID"
+id = "f14533119f734a9a84e8309e37bea5ba"
 
 [vars]
 # Set LOG_SALT as a secret (wrangler secret put LOG_SALT). IP addresses are never logged, only a salted daily hash.

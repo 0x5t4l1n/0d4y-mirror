@@ -86,11 +86,13 @@ test("non-allowlisted content types are not served", async () => {
 });
 
 test("unknown host, planned mirror and the app host never serve anything", async () => {
-  for (const host of ["other.0d4y.dev", "advisory-w4nn4d13.0d4y.dev", "app.0d4y.dev"]) {
+  registry.mirrors.push({ name: "later", upstream_host: "later.w4nn4d13.in", mirror_host: "later-w4nn4d13.0d4y.dev", status: "planned", allow: ["/"], deny: [] });
+  for (const host of ["other.0d4y.dev", "later-w4nn4d13.0d4y.dev", "app.0d4y.dev"]) {
     const { response, meta } = await handle(new Request(`https://${host}/`), env({ [`${host}/index.html`]: ["x", "text/html"] }), {});
     assert.equal(response.status, 404, host);
     assert.ok(["unknown-host", "planned"].includes(meta.reason));
   }
+  registry.mirrors.pop();
 });
 
 test("conditional requests get 304", async () => {

@@ -61,7 +61,7 @@ def row(n, m):
     else:
         host = f'<span class="host planned">{e(m["host"])}</span>'
         tag = '<span class="tag soft">Planned</span>'
-    return (f'<tr class="rise" style="--i:{FIRST_STAGGER + n}">'
+    return (f'<tr class="rise" style="--i:{FIRST_STAGGER + min(n, 8)}">'
             f'<td class="no" data-label="No.">{n + 1:02d}</td>'
             f'<td data-label="Mirror host"><span class="mname">{e(m["name"])}</span>{host}<span class="mdesc">{e(m["description"])}</span></td>'
             f'<td data-label="Original site"><a href="{e(m["upstream"])}">{e(up_host)}</a></td>'

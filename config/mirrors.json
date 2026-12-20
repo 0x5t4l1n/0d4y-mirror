@@ -3,7 +3,21 @@
   "schema_version": 1,
   "updated": "2026-12-20",
   "defaults": {
-    "deny": ["/admin", "/api", "/login", "/logout", "/account", "/wp-admin", "/wp-login.php", "/cdn-cgi", "/.git", "/.env", "/private", "/auth", "/oauth"],
+    "deny": [
+      "/admin",
+      "/api",
+      "/login",
+      "/logout",
+      "/account",
+      "/wp-admin",
+      "/wp-login.php",
+      "/cdn-cgi",
+      "/.git",
+      "/.env",
+      "/private",
+      "/auth",
+      "/oauth"
+    ],
     "max_pages": 800,
     "max_file_bytes": 5242880,
     "fetch_timeout_ms": 15000,
@@ -17,19 +31,413 @@
       "description": "Security research, vulnerability write-ups and CVE disclosures.",
       "status": "active",
       "added": "2026-12-20",
-      "sync": { "schedule": "0 */6 * * *", "sitemap": "/sitemap-index.xml" },
-      "allow": ["/"],
+      "sync": {
+        "schedule": "0 */6 * * *",
+        "sitemap": "/sitemap-index.xml"
+      },
+      "allow": [
+        "/"
+      ],
       "deny": []
     },
     {
       "name": "advisory",
       "upstream_host": "advisory.w4nn4d13.in",
       "mirror_host": "advisory-w4nn4d13.0d4y.dev",
-      "description": "Published security advisories and CVE records.",
-      "status": "planned",
+      "description": "CVE disclosures, security advisories and patches.",
+      "status": "active",
       "added": "2026-12-20",
-      "sync": { "schedule": "0 */6 * * *", "sitemap": "/sitemap.xml" },
-      "allow": ["/"],
+      "sync": {
+        "schedule": "0 */6 * * *",
+        "sitemap": "/sitemap.xml"
+      },
+      "allow": [
+        "/"
+      ],
+      "deny": []
+    },
+    {
+      "name": "attackgraph",
+      "upstream_host": "attackgraph.w4nn4d13.in",
+      "mirror_host": "attackgraph-w4nn4d13.0d4y.dev",
+      "description": "AttackGraph maps web application structure into an interactive graph.",
+      "status": "active",
+      "added": "2026-12-20",
+      "sync": {
+        "schedule": "0 */6 * * *",
+        "sitemap": "/sitemap.xml"
+      },
+      "allow": [
+        "/"
+      ],
+      "deny": []
+    },
+    {
+      "name": "aurhub",
+      "upstream_host": "aurhub.w4nn4d13.in",
+      "mirror_host": "aurhub-w4nn4d13.0d4y.dev",
+      "description": "Documentation for AURHub (ArchStore), a security-aware graphical package browser for Arch Linux official.",
+      "status": "active",
+      "added": "2026-12-20",
+      "sync": {
+        "schedule": "0 */6 * * *",
+        "sitemap": "/sitemap.xml"
+      },
+      "allow": [
+        "/"
+      ],
+      "deny": []
+    },
+    {
+      "name": "burpai",
+      "upstream_host": "burpai.w4nn4d13.in",
+      "mirror_host": "burpai-w4nn4d13.0d4y.dev",
+      "description": "BurpAI adds a tab to Burp Suite that sends a request and response to an AI model and lists likely.",
+      "status": "active",
+      "added": "2026-12-20",
+      "sync": {
+        "schedule": "0 */6 * * *",
+        "sitemap": "/sitemap.xml"
+      },
+      "allow": [
+        "/"
+      ],
+      "deny": []
+    },
+    {
+      "name": "cms",
+      "upstream_host": "cms.w4nn4d13.in",
+      "mirror_host": "cms-w4nn4d13.0d4y.dev",
+      "description": "A minimalist, Git-based Markdown publishing system.",
+      "status": "active",
+      "added": "2026-12-20",
+      "sync": {
+        "schedule": "0 */6 * * *",
+        "sitemap": "/sitemap-index.xml"
+      },
+      "allow": [
+        "/"
+      ],
+      "deny": []
+    },
+    {
+      "name": "cvedocs",
+      "upstream_host": "cvedocs.w4nn4d13.in",
+      "mirror_host": "cvedocs-w4nn4d13.0d4y.dev",
+      "description": "CVEDocs: documentation for CVE write-ups.",
+      "status": "active",
+      "added": "2026-12-20",
+      "sync": {
+        "schedule": "0 */6 * * *",
+        "sitemap": "/sitemap.xml"
+      },
+      "allow": [
+        "/"
+      ],
+      "deny": []
+    },
+    {
+      "name": "cve-2026-117425",
+      "upstream_host": "cve-2026-117425.w4nn4d13.in",
+      "mirror_host": "cve-2026-117425-w4nn4d13.0d4y.dev",
+      "description": "CVEDocs page for CVE-2026-117425.",
+      "status": "active",
+      "added": "2026-12-20",
+      "sync": {
+        "schedule": "0 */6 * * *",
+        "sitemap": "/sitemap.xml"
+      },
+      "allow": [
+        "/"
+      ],
+      "deny": []
+    },
+    {
+      "name": "cve-2026-150447",
+      "upstream_host": "cve-2026-150447.w4nn4d13.in",
+      "mirror_host": "cve-2026-150447-w4nn4d13.0d4y.dev",
+      "description": "CVEDocs page for CVE-2026-150447.",
+      "status": "active",
+      "added": "2026-12-20",
+      "sync": {
+        "schedule": "0 */6 * * *",
+        "sitemap": "/sitemap.xml"
+      },
+      "allow": [
+        "/"
+      ],
+      "deny": []
+    },
+    {
+      "name": "cve-2026-19412",
+      "upstream_host": "cve-2026-19412.w4nn4d13.in",
+      "mirror_host": "cve-2026-19412-w4nn4d13.0d4y.dev",
+      "description": "CVEDocs page for CVE-2026-19412.",
+      "status": "active",
+      "added": "2026-12-20",
+      "sync": {
+        "schedule": "0 */6 * * *",
+        "sitemap": "/sitemap.xml"
+      },
+      "allow": [
+        "/"
+      ],
+      "deny": []
+    },
+    {
+      "name": "cve-2026-29905",
+      "upstream_host": "cve-2026-29905.w4nn4d13.in",
+      "mirror_host": "cve-2026-29905-w4nn4d13.0d4y.dev",
+      "description": "CVEDocs page for CVE-2026-29905.",
+      "status": "active",
+      "added": "2026-12-20",
+      "sync": {
+        "schedule": "0 */6 * * *",
+        "sitemap": "/sitemap.xml"
+      },
+      "allow": [
+        "/"
+      ],
+      "deny": []
+    },
+    {
+      "name": "cve-2026-30081",
+      "upstream_host": "cve-2026-30081.w4nn4d13.in",
+      "mirror_host": "cve-2026-30081-w4nn4d13.0d4y.dev",
+      "description": "CVEDocs page for CVE-2026-30081.",
+      "status": "active",
+      "added": "2026-12-20",
+      "sync": {
+        "schedule": "0 */6 * * *",
+        "sitemap": "/sitemap.xml"
+      },
+      "allow": [
+        "/"
+      ],
+      "deny": []
+    },
+    {
+      "name": "cve-2026-41037",
+      "upstream_host": "cve-2026-41037.w4nn4d13.in",
+      "mirror_host": "cve-2026-41037-w4nn4d13.0d4y.dev",
+      "description": "CVEDocs page for CVE-2026-41037.",
+      "status": "active",
+      "added": "2026-12-20",
+      "sync": {
+        "schedule": "0 */6 * * *",
+        "sitemap": "/sitemap.xml"
+      },
+      "allow": [
+        "/"
+      ],
+      "deny": []
+    },
+    {
+      "name": "cve-2026-41039",
+      "upstream_host": "cve-2026-41039.w4nn4d13.in",
+      "mirror_host": "cve-2026-41039-w4nn4d13.0d4y.dev",
+      "description": "CVEDocs page for CVE-2026-41039.",
+      "status": "active",
+      "added": "2026-12-20",
+      "sync": {
+        "schedule": "0 */6 * * *",
+        "sitemap": "/sitemap.xml"
+      },
+      "allow": [
+        "/"
+      ],
+      "deny": []
+    },
+    {
+      "name": "cve-2026-42290",
+      "upstream_host": "cve-2026-42290.w4nn4d13.in",
+      "mirror_host": "cve-2026-42290-w4nn4d13.0d4y.dev",
+      "description": "CVEDocs page for CVE-2026-42290.",
+      "status": "active",
+      "added": "2026-12-20",
+      "sync": {
+        "schedule": "0 */6 * * *",
+        "sitemap": "/sitemap.xml"
+      },
+      "allow": [
+        "/"
+      ],
+      "deny": []
+    },
+    {
+      "name": "cve-2026-45152",
+      "upstream_host": "cve-2026-45152.w4nn4d13.in",
+      "mirror_host": "cve-2026-45152-w4nn4d13.0d4y.dev",
+      "description": "CVEDocs page for CVE-2026-45152.",
+      "status": "active",
+      "added": "2026-12-20",
+      "sync": {
+        "schedule": "0 */6 * * *",
+        "sitemap": "/sitemap.xml"
+      },
+      "allow": [
+        "/"
+      ],
+      "deny": []
+    },
+    {
+      "name": "cve-2026-55061",
+      "upstream_host": "cve-2026-55061.w4nn4d13.in",
+      "mirror_host": "cve-2026-55061-w4nn4d13.0d4y.dev",
+      "description": "CVEDocs page for CVE-2026-55061.",
+      "status": "active",
+      "added": "2026-12-20",
+      "sync": {
+        "schedule": "0 */6 * * *",
+        "sitemap": "/sitemap.xml"
+      },
+      "allow": [
+        "/"
+      ],
+      "deny": []
+    },
+    {
+      "name": "cve-2026-55062",
+      "upstream_host": "cve-2026-55062.w4nn4d13.in",
+      "mirror_host": "cve-2026-55062-w4nn4d13.0d4y.dev",
+      "description": "CVEDocs page for CVE-2026-55062.",
+      "status": "active",
+      "added": "2026-12-20",
+      "sync": {
+        "schedule": "0 */6 * * *",
+        "sitemap": "/sitemap.xml"
+      },
+      "allow": [
+        "/"
+      ],
+      "deny": []
+    },
+    {
+      "name": "cve-2026-59924",
+      "upstream_host": "cve-2026-59924.w4nn4d13.in",
+      "mirror_host": "cve-2026-59924-w4nn4d13.0d4y.dev",
+      "description": "CVEDocs page for CVE-2026-59924.",
+      "status": "active",
+      "added": "2026-12-20",
+      "sync": {
+        "schedule": "0 */6 * * *",
+        "sitemap": "/sitemap.xml"
+      },
+      "allow": [
+        "/"
+      ],
+      "deny": []
+    },
+    {
+      "name": "cve-2026-9506",
+      "upstream_host": "cve-2026-9506.w4nn4d13.in",
+      "mirror_host": "cve-2026-9506-w4nn4d13.0d4y.dev",
+      "description": "CVEDocs page for CVE-2026-9506.",
+      "status": "active",
+      "added": "2026-12-20",
+      "sync": {
+        "schedule": "0 */6 * * *",
+        "sitemap": "/sitemap.xml"
+      },
+      "allow": [
+        "/"
+      ],
+      "deny": []
+    },
+    {
+      "name": "evergreen",
+      "upstream_host": "evergreen.w4nn4d13.in",
+      "mirror_host": "evergreen-w4nn4d13.0d4y.dev",
+      "description": "An infinite, procedurally generated living forest.",
+      "status": "active",
+      "added": "2026-12-20",
+      "sync": {
+        "schedule": "0 */6 * * *",
+        "sitemap": "/sitemap.xml"
+      },
+      "allow": [
+        "/"
+      ],
+      "deny": []
+    },
+    {
+      "name": "exectrace",
+      "upstream_host": "exectrace.w4nn4d13.in",
+      "mirror_host": "exectrace-w4nn4d13.0d4y.dev",
+      "description": "ExecuTrace is a Python CLI that records the terminal commands and file changes of a session as a workflow.",
+      "status": "active",
+      "added": "2026-12-20",
+      "sync": {
+        "schedule": "0 */6 * * *",
+        "sitemap": "/sitemap.xml"
+      },
+      "allow": [
+        "/"
+      ],
+      "deny": []
+    },
+    {
+      "name": "kernvigil",
+      "upstream_host": "kernvigil.w4nn4d13.in",
+      "mirror_host": "kernvigil-w4nn4d13.0d4y.dev",
+      "description": "Open-source endpoint monitoring.",
+      "status": "active",
+      "added": "2026-12-20",
+      "sync": {
+        "schedule": "0 */6 * * *",
+        "sitemap": "/sitemap.xml"
+      },
+      "allow": [
+        "/"
+      ],
+      "deny": []
+    },
+    {
+      "name": "openlearnx",
+      "upstream_host": "openlearnx.w4nn4d13.in",
+      "mirror_host": "openlearnx-w4nn4d13.0d4y.dev",
+      "description": "Documentation for OpenLearnX, the open-source learning and assessment platform with adaptive quizzes.",
+      "status": "active",
+      "added": "2026-12-20",
+      "sync": {
+        "schedule": "0 */6 * * *",
+        "sitemap": "/sitemap.xml"
+      },
+      "allow": [
+        "/"
+      ],
+      "deny": []
+    },
+    {
+      "name": "usbguard",
+      "upstream_host": "usbguard.w4nn4d13.in",
+      "mirror_host": "usbguard-w4nn4d13.0d4y.dev",
+      "description": "A read-only Model Context Protocol server that lets AI agents inspect USBGuard devices, audit policy and.",
+      "status": "active",
+      "added": "2026-12-20",
+      "sync": {
+        "schedule": "0 */6 * * *",
+        "sitemap": "/sitemap.xml"
+      },
+      "allow": [
+        "/"
+      ],
+      "deny": []
+    },
+    {
+      "name": "yalios",
+      "upstream_host": "yalios.w4nn4d13.in",
+      "mirror_host": "yalios-w4nn4d13.0d4y.dev",
+      "description": "YaliOS: a minimal no_std Rust x86_64 operating system. Build it, boot it in QEMU, run it in Docker, and read.",
+      "status": "active",
+      "added": "2026-12-20",
+      "sync": {
+        "schedule": "0 */6 * * *",
+        "sitemap": "/sitemap.xml"
+      },
+      "allow": [
+        "/"
+      ],
       "deny": []
     }
   ]
