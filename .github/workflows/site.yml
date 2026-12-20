@@ -1,5 +1,5 @@
 name: Build and deploy 0d4y.dev
-# One Pages site for the whole repository: the landing page at the root, the MkDocs documentation under /docs/ (also served at docs.w4nn4d13.in by the Worker),
+# One Pages site for the whole repository: the landing page at the root, the MkDocs documentation under /docs/,
 # the status page under /status/ and the crawled mirror snapshots under /_snapshots/<mirror_host>/.
 # The Cloudflare Worker (worker/) serves each mirror host from those snapshots. Runs on pushes, every 6 hours, on demand,
 # and when an upstream site announces an update (repository_dispatch: upstream-updated). No Cloudflare credentials are used here.

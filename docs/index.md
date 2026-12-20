@@ -12,7 +12,7 @@ upstream site stays the source and search engines are told so.
 | Landing page and mirror list | <https://0d4y.dev/> |
 | Policies and removal requests | <https://0d4y.dev/policies/> and <https://0d4y.dev/removal/> |
 | Status of every mirror | <https://0d4y.dev/status/> |
-| This documentation | <https://docs.w4nn4d13.in/> (also at <https://0d4y.dev/docs/>) |
+| This documentation | <https://0d4y.dev/docs/> |
 | RSS and JSON feeds | <https://0d4y.dev/feed.xml> and <https://0d4y.dev/feed.json> |
 | Source, workflows and registry | <https://github.com/0x5t4l1n/0d4y-mirror> |
 

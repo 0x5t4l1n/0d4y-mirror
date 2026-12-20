@@ -1,6 +1,6 @@
 site_name: 0d4y.dev mirror docs
 site_description: "How the 0d4y.dev mirrors work: host mapping, guardrails, takedowns, logs and operations."
-site_url: https://docs.w4nn4d13.in/
+site_url: https://0d4y.dev/docs/
 repo_url: https://github.com/0x5t4l1n/0d4y-mirror
 repo_name: 0x5t4l1n/0d4y-mirror
 edit_uri: edit/main/docs/

@@ -50,13 +50,6 @@
 <description>cms: A minimalist, Git-based Markdown publishing system. Read-only copy of https://cms.w4nn4d13.in/.</description>
 </item>
 <item>
-<title>New mirror: docs-w4nn4d13.0d4y.dev</title>
-<link>https://docs-w4nn4d13.0d4y.dev/</link>
-<guid isPermaLink="false">mirror:docs-w4nn4d13.0d4y.dev</guid>
-<pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
-<description>docs: Documentation for how the 0d4y.dev mirrors work. Read-only copy of https://docs.w4nn4d13.in/.</description>
-</item>
-<item>
 <title>New mirror: cvedocs-w4nn4d13.0d4y.dev</title>
 <link>https://cvedocs-w4nn4d13.0d4y.dev/</link>
 <guid isPermaLink="false">mirror:cvedocs-w4nn4d13.0d4y.dev</guid>

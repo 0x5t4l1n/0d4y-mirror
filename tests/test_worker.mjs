@@ -136,25 +136,3 @@ test("without R2 the Worker reads snapshots from SNAPSHOT_ORIGIN (the repo's Pag
     assert.ok(seen[0].startsWith("GET https://0d4y.dev/_snapshots/w4nn4d13.0d4y.dev/index.html"));
   } finally { globalThis.fetch = realFetch; }
 });
-
-test("the docs host is served read-only from DOCS_ORIGIN and never from the registry", async () => {
-  const realFetch = globalThis.fetch;
-  const seen = [];
-  globalThis.fetch = async (url) => {
-    seen.push(String(url));
-    if (String(url) === "https://0d4y.dev/docs/") return new Response("<html>docs</html>", { status: 200, headers: { "content-type": "text/html; charset=utf-8" } });
-    if (String(url) === "https://0d4y.dev/docs/guardrails") return new Response(null, { status: 301, headers: { location: "https://0d4y.dev/docs/guardrails/" } });
-    return new Response("no", { status: 404 });
-  };
-  try {
-    const e = { DOCS_HOST: "docs.w4nn4d13.in", DOCS_ORIGIN: "https://0d4y.dev/docs" };
-    const ok = (await handle(new Request("https://docs.w4nn4d13.in/"), e, {})).response;
-    assert.equal(ok.status, 200);
-    const red = (await handle(new Request("https://docs.w4nn4d13.in/guardrails"), e, {})).response;
-    assert.equal(red.status, 308);
-    assert.equal(red.headers.get("location"), "/guardrails/");
-    assert.equal((await handle(new Request("https://docs.w4nn4d13.in/", { method: "POST" }), e, {})).response.status, 405);
-    assert.equal((await handle(new Request("https://docs.w4nn4d13.in/nope/"), e, {})).response.status, 404);
-    assert.equal((await handle(new Request("https://docs.w4nn4d13.in/"), {}, {})).response.status, 404);
-  } finally { globalThis.fetch = realFetch; }
-});

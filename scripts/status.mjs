@@ -86,7 +86,7 @@ ${body}
 </tbody>
 </table>
 </div>
-<footer>Machine readable: <a href="status.json">status.json</a>. How the mirrors work: <a href="https://docs.w4nn4d13.in/">documentation</a>.</footer>
+<footer>Machine readable: <a href="status.json">status.json</a>. How the mirrors work: <a href="https://0d4y.dev/docs/">documentation</a>.</footer>
 </main>
 </body>
 </html>

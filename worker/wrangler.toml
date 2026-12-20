@@ -27,6 +27,4 @@ id = "f14533119f734a9a84e8309e37bea5ba"
 
 [vars]
 SNAPSHOT_ORIGIN = "https://0d4y.dev/_snapshots"
-DOCS_HOST = "docs.w4nn4d13.in"
-DOCS_ORIGIN = "https://0d4y.dev/docs"
 # Set LOG_SALT as a secret (wrangler secret put LOG_SALT). IP addresses are never logged, only a salted daily hash.

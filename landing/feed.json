@@ -55,14 +55,6 @@
       "date_published": "2026-12-20T00:00:00Z"
     },
     {
-      "id": "mirror:docs-w4nn4d13.0d4y.dev",
-      "url": "https://docs-w4nn4d13.0d4y.dev/",
-      "external_url": "https://docs.w4nn4d13.in/",
-      "title": "New mirror: docs-w4nn4d13.0d4y.dev",
-      "content_text": "docs: Documentation for how the 0d4y.dev mirrors work. Read-only copy of https://docs.w4nn4d13.in/.",
-      "date_published": "2026-12-20T00:00:00Z"
-    },
-    {
       "id": "mirror:cvedocs-w4nn4d13.0d4y.dev",
       "url": "https://cvedocs-w4nn4d13.0d4y.dev/",
       "external_url": "https://cvedocs.w4nn4d13.in/",

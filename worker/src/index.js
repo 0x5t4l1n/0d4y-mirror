@@ -37,24 +37,6 @@ export async function handle(request, env, ctx) {
   const done = (response, reason) => { meta.reason = reason || meta.reason; return { response, meta, requestId }; };
   const h = baseHeaders(requestId);
 
-  // The documentation site: docs.w4nn4d13.in is served from this repo's Pages site (DOCS_ORIGIN), read-only.
-  if (env.DOCS_HOST && host === env.DOCS_HOST) {
-    meta.upstream_host = host;
-    if (request.method !== "GET" && request.method !== "HEAD") return done(errorPage(405, "Read-only", "This site only answers GET and HEAD requests."), "method");
-    const dn = normalizePath(url.pathname);
-    if (!dn.ok) return done(errorPage(400, "Bad request", "That path is not valid."), dn.reason);
-    meta.path = dn.path;
-    const res = await fetch(`${env.DOCS_ORIGIN}${encodeURI(dn.path)}`, { method: request.method, redirect: "manual", cf: { cacheTtl: 300, cacheEverything: true }, headers: { "user-agent": "0d4y-mirror-worker" } });
-    if (res.status >= 300 && res.status < 400) {
-      const loc = new URL(res.headers.get("location") || "/", env.DOCS_ORIGIN);
-      return done(new Response(null, { status: 308, headers: { ...h, location: loc.pathname.replace(/^\/docs/, "") || "/" } }), "docs-redirect");
-    }
-    if (!res.ok) return done(errorPage(404, "Not found", "Nothing is published at this address."), "docs-missing");
-    const type = contentTypeFor(dn.path, res.headers.get("content-type"));
-    if (!ALLOWED_TYPES.test(type)) return done(errorPage(415, "Unsupported type", "This file type is not served."), "content-type");
-    return done(new Response(res.body, { status: 200, headers: { ...h, "content-type": type, "cache-control": CACHE_CONTROL } }), "docs");
-  }
-
   // Defence in depth: the routes never match the app host, and the registry never lists it.
   const mirror = host === "app.0d4y.dev" ? null : findMirror(registry, host);
   if (!mirror) return done(errorPage(404, "Not a mirror", "This host is not a configured mirror."), "unknown-host");

@@ -14,7 +14,6 @@ Generated from `config/mirrors.json` (updated 2026-12-20). Each mirror is a read
 | <https://aurhub-w4nn4d13.0d4y.dev/> | <https://aurhub.w4nn4d13.in/> | Documentation for AURHub (ArchStore), a security-aware graphical package browser for Arch Linux official repositories and the AUR. |
 | <https://burpai-w4nn4d13.0d4y.dev/> | <https://burpai.w4nn4d13.in/> | BurpAI adds a tab to Burp Suite that sends a request and response to an AI model and lists likely vulnerabilities, attack points and test payloads. |
 | <https://cms-w4nn4d13.0d4y.dev/> | <https://cms.w4nn4d13.in/> | A minimalist, Git-based Markdown publishing system. |
-| <https://docs-w4nn4d13.0d4y.dev/> | <https://docs.w4nn4d13.in/> | Documentation for how the 0d4y.dev mirrors work. |
 | <https://cvedocs-w4nn4d13.0d4y.dev/> | <https://cvedocs.w4nn4d13.in/> | CVEDocs: documentation for CVE write-ups. |
 | <https://cve-2026-117425-w4nn4d13.0d4y.dev/> | <https://cve-2026-117425.w4nn4d13.in/> | CVEDocs site for CVE-2026-117425. |
 | <https://cve-2026-150447-w4nn4d13.0d4y.dev/> | <https://cve-2026-150447.w4nn4d13.in/> | CVEDocs site for CVE-2026-150447. |
@@ -36,4 +35,4 @@ Generated from `config/mirrors.json` (updated 2026-12-20). Each mirror is a read
 | <https://usbguard-w4nn4d13.0d4y.dev/> | <https://usbguard.w4nn4d13.in/> | A read-only Model Context Protocol server that lets AI agents inspect USBGuard devices, audit policy and review USB events on Linux. |
 | <https://yalios-w4nn4d13.0d4y.dev/> | <https://yalios.w4nn4d13.in/> | YaliOS: a minimal no_std Rust x86_64 operating system. Build it, boot it in QEMU, run it in Docker, and read how YaliFS and accounts work. |
 
-27 active mirrors. Live state: <https://0d4y.dev/status/>.
+26 active mirrors. Live state: <https://0d4y.dev/status/>.

@@ -12,7 +12,7 @@ Source for **0d4y.dev**: the landing page (GitHub Pages) and the read-only mirro
 | `scripts/validate.mjs` | CI guardrails (registry, routes, CNAME, isolation). |
 | `scripts/render_docs.py` | Regenerates `docs/mirror-list.md` (every mirror URL) from the registry. |
 | `scripts/status.mjs` | Checks every mirror and its upstream and writes the status page. |
-| `docs/`, `mkdocs.yml` | MkDocs Material documentation, published at `/docs/` and `docs.w4nn4d13.in`. |
+| `docs/`, `mkdocs.yml` | MkDocs Material documentation, published at `/docs/`. |
 | `scripts/render_landing.py` | Regenerates the mirror directory, feeds and sitemap of the landing page from the registry. |
 
 ```
@@ -31,8 +31,8 @@ node scripts/dev-preview.mjs                   # run the real Worker handler ove
 | Policies | <https://0d4y.dev/policies/> |
 | Removal requests | <https://0d4y.dev/removal/> |
 | Status of every mirror | <https://0d4y.dev/status/> |
-| Documentation | <https://docs.w4nn4d13.in/> |
-| All mirror URLs | <https://docs.w4nn4d13.in/mirror-list/> |
+| Documentation | <https://0d4y.dev/docs/> |
+| All mirror URLs | <https://0d4y.dev/docs/mirror-list/> |
 | Feeds | <https://0d4y.dev/feed.xml>, <https://0d4y.dev/feed.json> |
 | Contact | support@0d4y.dev |
 

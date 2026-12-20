@@ -121,22 +121,6 @@
       "deny": []
     },
     {
-      "name": "docs",
-      "upstream_host": "docs.w4nn4d13.in",
-      "mirror_host": "docs-w4nn4d13.0d4y.dev",
-      "description": "Documentation for how the 0d4y.dev mirrors work.",
-      "status": "active",
-      "added": "2026-12-20",
-      "sync": {
-        "schedule": "0 */6 * * *",
-        "sitemap": "/sitemap.xml"
-      },
-      "allow": [
-        "/"
-      ],
-      "deny": []
-    },
-    {
       "name": "cvedocs",
       "upstream_host": "cvedocs.w4nn4d13.in",
       "mirror_host": "cvedocs-w4nn4d13.0d4y.dev",
