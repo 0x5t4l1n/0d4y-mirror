@@ -5,3 +5,4 @@ __pycache__/
 _site/
 site/
 docs-out/
+worker/wrangler.deploy.toml
