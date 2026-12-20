@@ -1,6 +1,6 @@
 name: Sync mirror of w4nn4d13.in
 
-# Rebuilds the static mirror from https://w4nn4d13.in and deploys it to https://0d4y.dev through GitHub Pages.
+# Rebuilds the static mirror from https://w4nn4d13.in and deploys it to https://w4nn4d13.0d4y.dev through GitHub Pages.
 # Deploy target: this repository's own Pages site only. Nothing here touches DNS, Workers or any other host.
 on:
   schedule:

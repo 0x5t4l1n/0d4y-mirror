@@ -5,7 +5,7 @@
   "required": ["schema_version", "mirror", "upstream", "synced_at", "trigger", "content_sha256", "stats", "changed_paths", "files"],
   "properties": {
     "schema_version": {"const": 1},
-    "mirror": {"type": "object", "required": ["host", "url"], "properties": {"host": {"const": "0d4y.dev"}, "url": {"type": "string"}}},
+    "mirror": {"type": "object", "required": ["host", "url"], "properties": {"host": {"const": "w4nn4d13.0d4y.dev"}, "url": {"type": "string"}}},
     "upstream": {"type": "object", "required": ["url", "canonical", "sitemap"], "properties": {
       "url": {"type": "string"}, "canonical": {"type": "string"}, "sitemap": {"type": "string"},
       "source_repo": {"type": ["string", "null"], "description": "Upstream repository that sent the dispatch, if any"},

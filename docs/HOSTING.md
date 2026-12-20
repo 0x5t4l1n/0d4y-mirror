@@ -7,9 +7,9 @@
 | Source of truth | https://w4nn4d13.in (public, crawled through its sitemap) |
 | Mirror repository | `0x5t4l1n/0d4y-mirror` |
 | Host | GitHub Pages, Actions source, one artifact per deploy |
-| Domain | `0d4y.dev` (apex only), written to `CNAME` in every artifact |
-| DNS | Four A records for the apex pointing to GitHub Pages (185.199.108.153, .109.153, .110.153, .111.153), DNS only (not proxied) |
-| TLS | Certificate issued by GitHub for `0d4y.dev`, HTTPS enforced |
+| Domain | `w4nn4d13.0d4y.dev` (this subdomain only), written to `CNAME` in every artifact |
+| DNS | One CNAME `w4nn4d13` -> `0x5t4l1n.github.io`, DNS only (not proxied) |
+| TLS | Certificate issued by GitHub for `w4nn4d13.0d4y.dev`, HTTPS enforced |
 
 Static hosting other than GitHub Pages (Cloudflare Pages, Netlify) works too: publish `_site/` as is. The only
 host-specific file is `CNAME`.
@@ -22,7 +22,7 @@ touches the application subdomain:
 1. **DNS.** The workflow has no Cloudflare credentials and no DNS, Worker or `wrangler` step. `scripts/guard.py`
    fails the build if any workflow contains one.
 2. **Deploy target.** The only deploy action is `actions/deploy-pages` for this repository. The artifact `CNAME` must be
-   exactly the apex host or the guard fails.
+   exactly `w4nn4d13.0d4y.dev` or the guard fails.
 3. **Content.** The guard scans the whole artifact and every config file (workflows, scripts, root files). Any
    occurrence of the application hostname fails the workflow before the upload step. This file, the guard and the tests
    are the only places allowed to name it, because they explain the rule.
@@ -43,7 +43,7 @@ touches the application subdomain:
 
 `scripts/mirror_sync.py` reads `https://w4nn4d13.in/sitemap-index.xml`, downloads every page and the local assets they
 reference (CSS, JS, images, fonts, feeds), injects the mirror badge, and writes `mirror-manifest.json`.
-It compares the new `content_sha256` with the manifest currently published at `https://0d4y.dev/mirror-manifest.json`.
+It compares the new `content_sha256` with the manifest currently published at `https://w4nn4d13.0d4y.dev/mirror-manifest.json`.
 The site is deployed when content changed, when forced, or when the published manifest is older than 24 hours, so the
 "last synced" time never goes stale for more than a day. The badge shows `STALE` when the manifest is older than 48 hours.
 

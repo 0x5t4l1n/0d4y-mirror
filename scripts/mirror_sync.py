@@ -16,8 +16,8 @@ import urllib.error, urllib.parse, urllib.request
 import xml.etree.ElementTree as ET
 
 UPSTREAM = os.environ.get("MIRROR_UPSTREAM", "https://w4nn4d13.in").rstrip("/")
-MIRROR_HOST = "0d4y.dev"
-UA = "0d4y-mirror/1.0 (+https://0d4y.dev/)"
+MIRROR_HOST = os.environ.get("MIRROR_HOST", "w4nn4d13.0d4y.dev")
+UA = "0d4y-mirror/1.0 (+https://w4nn4d13.0d4y.dev/)"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCHEMA_VERSION = 1
 SKIP_PATHS = {"/robots.txt", "/sitemap-index.xml"}          # replaced by the mirror's own files
@@ -236,7 +236,8 @@ def main():
     final["mirror-manifest.json"] = (json.dumps(manifest, indent=2, sort_keys=False) + "\n").encode()
 
     # Landing page, robots and sitemap belong to the mirror, not to upstream.
-    values = {"STATUS": "IN SYNC | " + now.replace("T", " ")[:-4] + " UTC", "TS": now, "SHA": content_sha, "PAGES": str(len(html_paths))}
+    html_host = {"HOST": MIRROR_HOST, "HOSTURL": f"https://{MIRROR_HOST}/"}
+    values = {**html_host, "STATUS": "IN SYNC | " + now.replace("T", " ")[:-4] + " UTC", "TS": now, "SHA": content_sha, "PAGES": str(len(html_paths))}
     final["index.html"] = stamp(open(os.path.join(ROOT, "index.html"), encoding="utf-8").read(), values).encode("utf-8")
     final["robots.txt"] = f"User-agent: *\nAllow: /\n\nSitemap: https://{MIRROR_HOST}/sitemap.xml\n".encode()
     final["sitemap.xml"] = (f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'

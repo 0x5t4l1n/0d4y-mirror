@@ -1,6 +1,6 @@
 # 0d4y-mirror
 
-Automated, read-only mirror of https://w4nn4d13.in, published at https://0d4y.dev.
+Automated, read-only mirror of https://w4nn4d13.in, published at https://w4nn4d13.0d4y.dev.
 
 - `index.html`: static landing/notice page with the mirror badge
 - `assets/mirror-badge.*`: the reusable badge (HTML, CSS, JS)

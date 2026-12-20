@@ -45,7 +45,13 @@ class Badge(unittest.TestCase):
         html = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
         self.assertIn('<link rel="canonical" href="https://w4nn4d13.in/">', html)
         self.assertIn("MIRROR OF w4nn4d13.in", html)
+        self.assertIn("<!--SYNC:HOSTURL-->", html)
         self.assertNotIn("\u2014", html)
+
+    def test_landing_page_has_solid_fallback_for_no_backdrop_filter(self):
+        html = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
+        self.assertIn("@supports not", html)
+        self.assertIn("backdrop-filter:blur(18px) saturate(140%)", html)
 
 
 class Guard(unittest.TestCase):
@@ -56,17 +62,20 @@ class Guard(unittest.TestCase):
             return subprocess.run([sys.executable, "-I", os.path.join(ROOT, "scripts", "guard.py"), d], capture_output=True, text=True)
 
     def test_passes_clean_artifact(self):
-        r = self.run_guard({"CNAME": "0d4y.dev\n", "index.html": "ok"})
+        r = self.run_guard({"CNAME": "w4nn4d13.0d4y.dev\n", "index.html": "ok"})
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
 
     def test_fails_when_artifact_mentions_app_host(self):
-        r = self.run_guard({"CNAME": "0d4y.dev\n", "index.html": "see https://app.0d4y.dev/"})
+        r = self.run_guard({"CNAME": "w4nn4d13.0d4y.dev\n", "index.html": "see https://app.0d4y.dev/"})
         self.assertEqual(r.returncode, 1)
         self.assertIn("references app.0d4y.dev", r.stdout)
 
     def test_fails_on_wrong_cname(self):
         r = self.run_guard({"CNAME": "app.0d4y.dev\n", "index.html": "ok"})
         self.assertEqual(r.returncode, 1)
+
+    def test_fails_on_apex_cname(self):
+        self.assertEqual(self.run_guard({"CNAME": "0d4y.dev\n", "index.html": "ok"}).returncode, 1)
 
     def test_fails_on_missing_cname(self):
         self.assertEqual(self.run_guard({"index.html": "ok"}).returncode, 1)

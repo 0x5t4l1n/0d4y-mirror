@@ -4,12 +4,13 @@
 Checks:
   1. No file in the artifact directory (default _site) mentions app.0d4y.dev.
   2. No deploy config (workflows, CNAME, scripts other than this one, root files) mentions it.
-  3. CNAME is exactly the apex host 0d4y.dev, nothing else.
+  3. CNAME is exactly the mirror host w4nn4d13.0d4y.dev, nothing else.
   4. The workflow deploys one artifact to Pages and contains no wrangler/worker/DNS/zone commands.
 Docs and tests may name the host to explain the rule; they are not deploy config.
 """
 import os, re, sys
 
+MIRROR_HOST = "w4nn4d13.0d4y.dev"
 FORBIDDEN = re.compile(r"app\.0d4y\.dev", re.I)
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONFIG_ALLOW = {os.path.join("scripts", "guard.py"), os.path.join("docs", "HOSTING.md"), os.path.join("tests", "test_mirror.py")}
@@ -43,8 +44,8 @@ def main():
     else:
         errors += scan(artifact, "artifact")
         cname = os.path.join(artifact, "CNAME")
-        if not os.path.exists(cname) or open(cname).read().strip() != "0d4y.dev":
-            errors.append("artifact CNAME must be exactly 0d4y.dev")
+        if not os.path.exists(cname) or open(cname).read().strip() != MIRROR_HOST:
+            errors.append(f"artifact CNAME must be exactly {MIRROR_HOST}")
     errors += scan(ROOT, "config", SKIP_DIRS)
     wf = os.path.join(ROOT, ".github", "workflows")
     for n in sorted(os.listdir(wf)) if os.path.isdir(wf) else []:
@@ -53,7 +54,7 @@ def main():
     if errors:
         print("ISOLATION CHECK FAILED", *errors, sep="\n  ")
         sys.exit(1)
-    print("isolation check passed: nothing references app.0d4y.dev, CNAME is 0d4y.dev, no DNS/worker commands")
+    print("isolation check passed: nothing references app.0d4y.dev, CNAME is w4nn4d13.0d4y.dev, no DNS/worker commands")
 
 
 if __name__ == "__main__":

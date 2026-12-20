@@ -1,10 +1,15 @@
-/* Reusable mirror badge. Black on white, 2px rule, monospace status. Used on the landing page and
-   injected (with mirror-badge.html) into every mirrored page by scripts/mirror_sync.py. */
-.mirror-badge{display:block;margin:0;padding:6px 12px;background:#fff;color:#000;border-bottom:2px solid #000;
-  font:13px/1.4 "Courier New",Courier,monospace;text-align:left}
-.mirror-badge a,.mirror-badge a:visited{color:#000;text-decoration:underline}
-.mirror-badge a:hover{background:#000;color:#fff}
-.mirror-badge a:focus-visible{outline:2px solid #000;outline-offset:2px}
-.mirror-badge__pill{display:inline-block;border:2px solid #000;padding:0 6px;margin-right:8px;font-weight:700;letter-spacing:.04em}
-.mirror-badge__status{white-space:nowrap}
-.mirror-badge[data-state="stale"] .mirror-badge__status{text-decoration:underline wavy}
+/* Reusable mirror badge: a compact dark glass bar. It carries its own colours so it reads on the landing page
+   and on top of any mirrored upstream page (light or dark). Solid fallback when backdrop-filter is missing. */
+.mirror-badge{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:0;padding:8px 14px;
+  background:rgba(15,23,42,.78);color:#e8eefc;border-bottom:1px solid rgba(255,255,255,.18);
+  -webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);
+  box-shadow:0 6px 24px rgba(2,6,23,.35);
+  font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;text-align:left;position:relative;z-index:10}
+.mirror-badge a,.mirror-badge a:visited{color:#67e8f9;text-decoration:underline}
+.mirror-badge a:hover{background:#67e8f9;color:#0b1020}
+.mirror-badge a:focus-visible{outline:2px solid #67e8f9;outline-offset:2px}
+.mirror-badge__pill{display:inline-block;border:1px solid rgba(103,232,249,.7);border-radius:6px;padding:1px 8px;font-weight:700;letter-spacing:.03em;background:rgba(103,232,249,.12)}
+.mirror-badge__status{white-space:nowrap;color:#e8eefc}
+.mirror-badge[data-state="stale"] .mirror-badge__status{text-decoration:underline wavy #fbbf24}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.mirror-badge{background:#0f172a}}
+@media (prefers-reduced-transparency:reduce){.mirror-badge{background:#0f172a;-webkit-backdrop-filter:none;backdrop-filter:none}}
