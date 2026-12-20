@@ -1,0 +1,93 @@
+name: Sync mirror of w4nn4d13.in
+
+# Rebuilds the static mirror from https://w4nn4d13.in and deploys it to https://0d4y.dev through GitHub Pages.
+# Deploy target: this repository's own Pages site only. Nothing here touches DNS, Workers or any other host.
+on:
+  schedule:
+    - cron: "17 */6 * * *"          # every 6 hours
+  repository_dispatch:
+    types: [upstream-updated]        # POST /repos/<owner>/<repo>/dispatches from the upstream's deploy workflow
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Deploy even if upstream content did not change"
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "assets/**"
+      - "scripts/**"
+      - "tests/**"
+      - ".github/workflows/sync-mirror.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      deploy: ${{ steps.sync.outputs.deploy }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Unit tests
+        run: python3 -I -m unittest discover -s tests -v
+
+      - name: Mirror upstream
+        id: sync
+        env:
+          MIRROR_TRIGGER: ${{ github.event_name }}
+          MIRROR_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          UPSTREAM_REPO: ${{ github.event.client_payload.repo }}
+          UPSTREAM_SHA: ${{ github.event.client_payload.sha }}
+          FORCE: ${{ inputs.force }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          args=""
+          # A change to the landing page, badge or scripts must always reach the site.
+          if [ "$FORCE" = "true" ] || [ "$EVENT" = "push" ]; then args="--force"; fi
+          python3 -I scripts/mirror_sync.py --out _site $args | tee -a "$GITHUB_OUTPUT"
+
+      - name: Isolation check (fails if the app subdomain appears anywhere)
+        run: python3 -I scripts/guard.py _site
+
+      - name: Upload Pages artifact
+        if: steps.sync.outputs.deploy == 'true'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+      - name: Summary
+        run: |
+          {
+            echo "### Mirror sync"
+            echo "- deploy: ${{ steps.sync.outputs.deploy }} (content changed: ${{ steps.sync.outputs.changed }})"
+            echo "- pages: ${{ steps.sync.outputs.pages }}, files: ${{ steps.sync.outputs.files }}, warnings: ${{ steps.sync.outputs.warnings }}"
+            echo "- added/modified/removed: ${{ steps.sync.outputs.added }}/${{ steps.sync.outputs.modified }}/${{ steps.sync.outputs.removed }}"
+            echo "- content sha256: ${{ steps.sync.outputs.content_sha256 }}"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  deploy:
+    needs: sync
+    if: needs.sync.outputs.deploy == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

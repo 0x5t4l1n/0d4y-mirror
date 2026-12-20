@@ -1,0 +1,10 @@
+/* Reusable mirror badge. Black on white, 2px rule, monospace status. Used on the landing page and
+   injected (with mirror-badge.html) into every mirrored page by scripts/mirror_sync.py. */
+.mirror-badge{display:block;margin:0;padding:6px 12px;background:#fff;color:#000;border-bottom:2px solid #000;
+  font:13px/1.4 "Courier New",Courier,monospace;text-align:left}
+.mirror-badge a,.mirror-badge a:visited{color:#000;text-decoration:underline}
+.mirror-badge a:hover{background:#000;color:#fff}
+.mirror-badge a:focus-visible{outline:2px solid #000;outline-offset:2px}
+.mirror-badge__pill{display:inline-block;border:2px solid #000;padding:0 6px;margin-right:8px;font-weight:700;letter-spacing:.04em}
+.mirror-badge__status{white-space:nowrap}
+.mirror-badge[data-state="stale"] .mirror-badge__status{text-decoration:underline wavy}

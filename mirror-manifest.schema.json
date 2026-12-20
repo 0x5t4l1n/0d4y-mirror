@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "0d4y.dev mirror manifest",
+  "type": "object",
+  "required": ["schema_version", "mirror", "upstream", "synced_at", "trigger", "content_sha256", "stats", "changed_paths", "files"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "mirror": {"type": "object", "required": ["host", "url"], "properties": {"host": {"const": "0d4y.dev"}, "url": {"type": "string"}}},
+    "upstream": {"type": "object", "required": ["url", "canonical", "sitemap"], "properties": {
+      "url": {"type": "string"}, "canonical": {"type": "string"}, "sitemap": {"type": "string"},
+      "source_repo": {"type": ["string", "null"], "description": "Upstream repository that sent the dispatch, if any"},
+      "source_sha": {"type": ["string", "null"], "description": "Upstream commit that triggered the sync, if the dispatch carried one"}}},
+    "synced_at": {"type": "string", "format": "date-time", "description": "UTC time of this build"},
+    "trigger": {"enum": ["schedule", "repository_dispatch", "workflow_dispatch", "push", "manual"]},
+    "mirror_commit": {"type": ["string", "null"], "description": "Commit of this repository that built the mirror"},
+    "build_run": {"type": ["string", "null"], "description": "URL of the GitHub Actions run"},
+    "content_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "description": "Hash over every mirrored file path and hash; changes only when content changes"},
+    "stats": {"type": "object", "required": ["pages", "files", "warnings"], "properties": {"pages": {"type": "integer"}, "files": {"type": "integer"}, "warnings": {"type": "integer"}}},
+    "changed_paths": {"type": "object", "required": ["added", "modified", "removed", "counts"], "properties": {
+      "added": {"type": "array", "items": {"type": "string"}, "maxItems": 500},
+      "modified": {"type": "array", "items": {"type": "string"}, "maxItems": 500},
+      "removed": {"type": "array", "items": {"type": "string"}, "maxItems": 500},
+      "counts": {"type": "object"}}},
+    "warnings": {"type": "array", "items": {"type": "string"}},
+    "files": {"type": "object", "additionalProperties": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "description": "relative path -> sha256, used by the next run to compute changed_paths"}
+  }
+}
