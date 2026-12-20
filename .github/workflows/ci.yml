@@ -21,6 +21,7 @@ jobs:
       - name: Landing page tests and checks
         run: |
           python -I scripts/render_landing.py --check
+          python -I scripts/render_docs.py --check
           python -I scripts/check_landing.py
           python -I -m unittest discover -s tests -p "test_landing.py"
       - name: Documentation builds

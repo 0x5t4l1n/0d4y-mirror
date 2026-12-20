@@ -1,3 +1,7 @@
+---
+description: How the mirrors work: GitHub Pages for the landing page and snapshots, a Cloudflare Worker for each mirror host.
+---
+
 # Architecture
 
 One repository, two serving paths, one registry.

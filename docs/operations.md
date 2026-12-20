@@ -1,3 +1,7 @@
+---
+description: Workflows, free-tier setup, secrets and local checks for the 0d4y.dev mirrors.
+---
+
 # Operations
 
 ## Workflows (`.github/workflows/`)

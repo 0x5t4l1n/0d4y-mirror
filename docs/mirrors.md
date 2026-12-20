@@ -1,3 +1,7 @@
+---
+description: The host naming rule, the mirror registry and how to add a mirror.
+---
+
 # Mirror hosts and the registry
 
 `config/mirrors.json` is the only list of mirrors. The landing page, feeds, sitemap, Worker and crawler all read it.

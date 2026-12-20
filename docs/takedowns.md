@@ -1,3 +1,7 @@
+---
+description: How a page is removed from every mirror and how to request it.
+---
+
 # Removals and takedowns
 
 Anyone can ask for a mirrored page to be removed using the form at <https://0d4y.dev/removal/> (it opens a mail to `support@0d4y.dev`).

@@ -1,3 +1,7 @@
+---
+description: The structured request logs and sync run logs, and what they contain.
+---
+
 # Logs
 
 ## Per request (Workers Logs)

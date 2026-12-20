@@ -33,14 +33,14 @@
 <link>https://aurhub-w4nn4d13.0d4y.dev/</link>
 <guid isPermaLink="false">mirror:aurhub-w4nn4d13.0d4y.dev</guid>
 <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
-<description>aurhub: Documentation for AURHub (ArchStore), a security-aware graphical package browser for Arch Linux official. Read-only copy of https://aurhub.w4nn4d13.in/.</description>
+<description>aurhub: Documentation for AURHub (ArchStore), a security-aware graphical package browser for Arch Linux official repositories and the AUR. Read-only copy of https://aurhub.w4nn4d13.in/.</description>
 </item>
 <item>
 <title>New mirror: burpai-w4nn4d13.0d4y.dev</title>
 <link>https://burpai-w4nn4d13.0d4y.dev/</link>
 <guid isPermaLink="false">mirror:burpai-w4nn4d13.0d4y.dev</guid>
 <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
-<description>burpai: BurpAI adds a tab to Burp Suite that sends a request and response to an AI model and lists likely. Read-only copy of https://burpai.w4nn4d13.in/.</description>
+<description>burpai: BurpAI adds a tab to Burp Suite that sends a request and response to an AI model and lists likely vulnerabilities, attack points and test payloads. Read-only copy of https://burpai.w4nn4d13.in/.</description>
 </item>
 <item>
 <title>New mirror: cms-w4nn4d13.0d4y.dev</title>
@@ -68,91 +68,91 @@
 <link>https://cve-2026-117425-w4nn4d13.0d4y.dev/</link>
 <guid isPermaLink="false">mirror:cve-2026-117425-w4nn4d13.0d4y.dev</guid>
 <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
-<description>cve-2026-117425: CVEDocs page for CVE-2026-117425. Read-only copy of https://cve-2026-117425.w4nn4d13.in/.</description>
+<description>cve-2026-117425: CVEDocs site for CVE-2026-117425. Read-only copy of https://cve-2026-117425.w4nn4d13.in/.</description>
 </item>
 <item>
 <title>New mirror: cve-2026-150447-w4nn4d13.0d4y.dev</title>
 <link>https://cve-2026-150447-w4nn4d13.0d4y.dev/</link>
 <guid isPermaLink="false">mirror:cve-2026-150447-w4nn4d13.0d4y.dev</guid>
 <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
-<description>cve-2026-150447: CVEDocs page for CVE-2026-150447. Read-only copy of https://cve-2026-150447.w4nn4d13.in/.</description>
+<description>cve-2026-150447: CVEDocs site for CVE-2026-150447. Read-only copy of https://cve-2026-150447.w4nn4d13.in/.</description>
 </item>
 <item>
 <title>New mirror: cve-2026-19412-w4nn4d13.0d4y.dev</title>
 <link>https://cve-2026-19412-w4nn4d13.0d4y.dev/</link>
 <guid isPermaLink="false">mirror:cve-2026-19412-w4nn4d13.0d4y.dev</guid>
 <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
-<description>cve-2026-19412: CVEDocs page for CVE-2026-19412. Read-only copy of https://cve-2026-19412.w4nn4d13.in/.</description>
+<description>cve-2026-19412: CVEDocs site for CVE-2026-19412. Read-only copy of https://cve-2026-19412.w4nn4d13.in/.</description>
 </item>
 <item>
 <title>New mirror: cve-2026-29905-w4nn4d13.0d4y.dev</title>
 <link>https://cve-2026-29905-w4nn4d13.0d4y.dev/</link>
 <guid isPermaLink="false">mirror:cve-2026-29905-w4nn4d13.0d4y.dev</guid>
 <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
-<description>cve-2026-29905: CVEDocs page for CVE-2026-29905. Read-only copy of https://cve-2026-29905.w4nn4d13.in/.</description>
+<description>cve-2026-29905: CVEDocs site for CVE-2026-29905. Read-only copy of https://cve-2026-29905.w4nn4d13.in/.</description>
 </item>
 <item>
 <title>New mirror: cve-2026-30081-w4nn4d13.0d4y.dev</title>
 <link>https://cve-2026-30081-w4nn4d13.0d4y.dev/</link>
 <guid isPermaLink="false">mirror:cve-2026-30081-w4nn4d13.0d4y.dev</guid>
 <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
-<description>cve-2026-30081: CVEDocs page for CVE-2026-30081. Read-only copy of https://cve-2026-30081.w4nn4d13.in/.</description>
+<description>cve-2026-30081: CVEDocs site for CVE-2026-30081. Read-only copy of https://cve-2026-30081.w4nn4d13.in/.</description>
 </item>
 <item>
 <title>New mirror: cve-2026-41037-w4nn4d13.0d4y.dev</title>
 <link>https://cve-2026-41037-w4nn4d13.0d4y.dev/</link>
 <guid isPermaLink="false">mirror:cve-2026-41037-w4nn4d13.0d4y.dev</guid>
 <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
-<description>cve-2026-41037: CVEDocs page for CVE-2026-41037. Read-only copy of https://cve-2026-41037.w4nn4d13.in/.</description>
+<description>cve-2026-41037: CVEDocs site for CVE-2026-41037. Read-only copy of https://cve-2026-41037.w4nn4d13.in/.</description>
 </item>
 <item>
 <title>New mirror: cve-2026-41039-w4nn4d13.0d4y.dev</title>
 <link>https://cve-2026-41039-w4nn4d13.0d4y.dev/</link>
 <guid isPermaLink="false">mirror:cve-2026-41039-w4nn4d13.0d4y.dev</guid>
 <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
-<description>cve-2026-41039: CVEDocs page for CVE-2026-41039. Read-only copy of https://cve-2026-41039.w4nn4d13.in/.</description>
+<description>cve-2026-41039: CVEDocs site for CVE-2026-41039. Read-only copy of https://cve-2026-41039.w4nn4d13.in/.</description>
 </item>
 <item>
 <title>New mirror: cve-2026-42290-w4nn4d13.0d4y.dev</title>
 <link>https://cve-2026-42290-w4nn4d13.0d4y.dev/</link>
 <guid isPermaLink="false">mirror:cve-2026-42290-w4nn4d13.0d4y.dev</guid>
 <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
-<description>cve-2026-42290: CVEDocs page for CVE-2026-42290. Read-only copy of https://cve-2026-42290.w4nn4d13.in/.</description>
+<description>cve-2026-42290: CVEDocs site for CVE-2026-42290. Read-only copy of https://cve-2026-42290.w4nn4d13.in/.</description>
 </item>
 <item>
 <title>New mirror: cve-2026-45152-w4nn4d13.0d4y.dev</title>
 <link>https://cve-2026-45152-w4nn4d13.0d4y.dev/</link>
 <guid isPermaLink="false">mirror:cve-2026-45152-w4nn4d13.0d4y.dev</guid>
 <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
-<description>cve-2026-45152: CVEDocs page for CVE-2026-45152. Read-only copy of https://cve-2026-45152.w4nn4d13.in/.</description>
+<description>cve-2026-45152: CVEDocs site for CVE-2026-45152. Read-only copy of https://cve-2026-45152.w4nn4d13.in/.</description>
 </item>
 <item>
 <title>New mirror: cve-2026-55061-w4nn4d13.0d4y.dev</title>
 <link>https://cve-2026-55061-w4nn4d13.0d4y.dev/</link>
 <guid isPermaLink="false">mirror:cve-2026-55061-w4nn4d13.0d4y.dev</guid>
 <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
-<description>cve-2026-55061: CVEDocs page for CVE-2026-55061. Read-only copy of https://cve-2026-55061.w4nn4d13.in/.</description>
+<description>cve-2026-55061: CVEDocs site for CVE-2026-55061. Read-only copy of https://cve-2026-55061.w4nn4d13.in/.</description>
 </item>
 <item>
 <title>New mirror: cve-2026-55062-w4nn4d13.0d4y.dev</title>
 <link>https://cve-2026-55062-w4nn4d13.0d4y.dev/</link>
 <guid isPermaLink="false">mirror:cve-2026-55062-w4nn4d13.0d4y.dev</guid>
 <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
-<description>cve-2026-55062: CVEDocs page for CVE-2026-55062. Read-only copy of https://cve-2026-55062.w4nn4d13.in/.</description>
+<description>cve-2026-55062: CVEDocs site for CVE-2026-55062. Read-only copy of https://cve-2026-55062.w4nn4d13.in/.</description>
 </item>
 <item>
 <title>New mirror: cve-2026-59924-w4nn4d13.0d4y.dev</title>
 <link>https://cve-2026-59924-w4nn4d13.0d4y.dev/</link>
 <guid isPermaLink="false">mirror:cve-2026-59924-w4nn4d13.0d4y.dev</guid>
 <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
-<description>cve-2026-59924: CVEDocs page for CVE-2026-59924. Read-only copy of https://cve-2026-59924.w4nn4d13.in/.</description>
+<description>cve-2026-59924: CVEDocs site for CVE-2026-59924. Read-only copy of https://cve-2026-59924.w4nn4d13.in/.</description>
 </item>
 <item>
 <title>New mirror: cve-2026-9506-w4nn4d13.0d4y.dev</title>
 <link>https://cve-2026-9506-w4nn4d13.0d4y.dev/</link>
 <guid isPermaLink="false">mirror:cve-2026-9506-w4nn4d13.0d4y.dev</guid>
 <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
-<description>cve-2026-9506: CVEDocs page for CVE-2026-9506. Read-only copy of https://cve-2026-9506.w4nn4d13.in/.</description>
+<description>cve-2026-9506: CVEDocs site for CVE-2026-9506. Read-only copy of https://cve-2026-9506.w4nn4d13.in/.</description>
 </item>
 <item>
 <title>New mirror: evergreen-w4nn4d13.0d4y.dev</title>
@@ -173,7 +173,7 @@
 <link>https://kernvigil-w4nn4d13.0d4y.dev/</link>
 <guid isPermaLink="false">mirror:kernvigil-w4nn4d13.0d4y.dev</guid>
 <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
-<description>kernvigil: Open-source endpoint monitoring. Read-only copy of https://kernvigil.w4nn4d13.in/.</description>
+<description>kernvigil: Open-source endpoint monitoring, enterprise security auditing, and system observability. Read-only copy of https://kernvigil.w4nn4d13.in/.</description>
 </item>
 <item>
 <title>New mirror: openlearnx-w4nn4d13.0d4y.dev</title>
@@ -187,14 +187,14 @@
 <link>https://usbguard-w4nn4d13.0d4y.dev/</link>
 <guid isPermaLink="false">mirror:usbguard-w4nn4d13.0d4y.dev</guid>
 <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
-<description>usbguard: A read-only Model Context Protocol server that lets AI agents inspect USBGuard devices, audit policy and. Read-only copy of https://usbguard.w4nn4d13.in/.</description>
+<description>usbguard: A read-only Model Context Protocol server that lets AI agents inspect USBGuard devices, audit policy and review USB events on Linux. Read-only copy of https://usbguard.w4nn4d13.in/.</description>
 </item>
 <item>
 <title>New mirror: yalios-w4nn4d13.0d4y.dev</title>
 <link>https://yalios-w4nn4d13.0d4y.dev/</link>
 <guid isPermaLink="false">mirror:yalios-w4nn4d13.0d4y.dev</guid>
 <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
-<description>yalios: YaliOS: a minimal no_std Rust x86_64 operating system. Build it, boot it in QEMU, run it in Docker, and read. Read-only copy of https://yalios.w4nn4d13.in/.</description>
+<description>yalios: YaliOS: a minimal no_std Rust x86_64 operating system. Build it, boot it in QEMU, run it in Docker, and read how YaliFS and accounts work. Read-only copy of https://yalios.w4nn4d13.in/.</description>
 </item>
 </channel>
 </rss>

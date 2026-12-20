@@ -1,3 +1,7 @@
+---
+description: The limits the Worker and crawler enforce: paths, methods, queries, file types, canonical links and takedowns.
+---
+
 # Guardrails
 
 Enforced by the Worker (every request) and the crawler (every run).

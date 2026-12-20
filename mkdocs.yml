@@ -26,6 +26,7 @@ nav:
   - Overview: index.md
   - How it works: ARCHITECTURE.md
   - Mirror hosts and the registry: mirrors.md
+  - Mirror list: mirror-list.md
   - Guardrails: guardrails.md
   - Removals and takedowns: takedowns.md
   - Logs: logs.md
