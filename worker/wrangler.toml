@@ -17,10 +17,8 @@ routes = [
 enabled = true
 head_sampling_rate = 1
 
-# Snapshots written by scripts/sync-mirrors.mjs. Key layout: <mirror_host>/<path>, a directory is <path>/index.html.
-[[r2_buckets]]
-binding = "SNAPSHOTS"
-bucket_name = "0d4y-mirror-snapshots"
+# Snapshots are the static copy published by this repo's own Pages site (landing/ plus _snapshots/<mirror_host>/...).
+# An R2 bucket named SNAPSHOTS can be bound later instead; the Worker uses it when present.
 
 # Takedown list. Key: deny:<upstream_host><path>  or  deny:<upstream_host><prefix>/*   Value: {"status":410,"reason":"..."}
 [[kv_namespaces]]
@@ -28,4 +26,5 @@ binding = "SUPPRESSIONS"
 id = "f14533119f734a9a84e8309e37bea5ba"
 
 [vars]
+SNAPSHOT_ORIGIN = "https://0d4y.dev/_snapshots"
 # Set LOG_SALT as a secret (wrangler secret put LOG_SALT). IP addresses are never logged, only a salted daily hash.

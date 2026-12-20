@@ -115,3 +115,24 @@ test("helpers", () => {
   assert.ok(suppressionKeys("h", "/a/b/c").includes("deny:h/a/*"));
   assert.deepEqual(objectKeys("m", "/x/").keys, ["m/x/index.html"]);
 });
+
+test("without R2 the Worker reads snapshots from SNAPSHOT_ORIGIN (the repo's Pages site)", async () => {
+  const seen = [];
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (url, init) => {
+    seen.push(`${init.method} ${url}`);
+    if (String(url).endsWith("/w4nn4d13.0d4y.dev/index.html")) return new Response("<html><head></head><body>ok</body></html>", { status: 200, headers: { "content-type": "text/html; charset=utf-8", etag: '"p1"' } });
+    if (String(url).endsWith("/w4nn4d13.0d4y.dev/about/index.html")) return new Response("", { status: 200 });
+    if (String(url).endsWith("/w4nn4d13.0d4y.dev/blob")) return new Response("body{}", { status: 200, headers: { "content-type": "application/octet-stream" } });
+    return new Response("nope", { status: 404 });
+  };
+  try {
+    const e = { SNAPSHOT_ORIGIN: "https://0d4y.dev/_snapshots", SUPPRESSIONS: { get: async () => null } };
+    const home = (await handle(req("/"), e, {})).response;
+    assert.equal(home.status, 200);
+    assert.match(await home.text(), /rel="canonical" href="https:\/\/w4nn4d13\.in\/"/);
+    assert.equal((await handle(req("/about"), e, {})).response.status, 308);
+    assert.equal((await handle(req("/missing/"), e, {})).response.status, 404);
+    assert.ok(seen[0].startsWith("GET https://0d4y.dev/_snapshots/w4nn4d13.0d4y.dev/index.html"));
+  } finally { globalThis.fetch = realFetch; }
+});

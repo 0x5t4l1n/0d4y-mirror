@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { checkRegistry, checkWrangler, mirrorHostFor, routeMatchesHost } from "../scripts/validate.mjs";
 
 const good = { mirrors: [{ name: "a", upstream_host: "w4nn4d13.in", mirror_host: "w4nn4d13.0d4y.dev", description: "d", status: "active", added: "2026-12-20" }] };
-const toml = '[observability]\nenabled = true\nworkers_dev = false\nbinding = "SNAPSHOTS"\nbinding = "SUPPRESSIONS"\nroutes = [{ pattern = "w4nn4d13.0d4y.dev/*" }, { pattern = "*-w4nn4d13.0d4y.dev/*" }]';
+const toml = '[observability]\nenabled = true\nworkers_dev = false\nSNAPSHOT_ORIGIN = "https://0d4y.dev/_snapshots"\nbinding = "SUPPRESSIONS"\nroutes = [{ pattern = "w4nn4d13.0d4y.dev/*" }, { pattern = "*-w4nn4d13.0d4y.dev/*" }]';
 
 test("host mapping rule", () => {
   assert.equal(mirrorHostFor("w4nn4d13.in"), "w4nn4d13.0d4y.dev");

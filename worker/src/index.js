@@ -1,6 +1,25 @@
 import registry from "../../config/mirrors.json" with { type: "json" };
 import { ALLOWED_TYPES, contentTypeFor, enforceCanonical, errorPage, findMirror, ipHash, normalizePath, objectKeys, pathAllowed, queryVerdict, suppressionKeys } from "./lib.js";
 
+/** Snapshot store: an R2 bucket if bound, otherwise the static copy published by this repo's Pages site (SNAPSHOT_ORIGIN). */
+function store(env) {
+  if (env.SNAPSHOTS) return env.SNAPSHOTS;
+  const fetchKey = async (key, method) => {
+    const res = await fetch(`${env.SNAPSHOT_ORIGIN}/${encodeURI(key)}`, { method, cf: { cacheTtl: 300, cacheEverything: true }, headers: { "user-agent": "0d4y-mirror-worker" } });
+    return res.ok ? res : null;
+  };
+  return {
+    async get(key) {
+      const res = await fetchKey(key, "GET");
+      if (!res) return null;
+      const tag = res.headers.get("etag") || "";
+      return { httpMetadata: { contentType: res.headers.get("content-type") }, etag: tag.replace(/^W\//, "").replace(/"/g, "") || null, httpEtag: tag || null,
+        customMetadata: {}, body: res.body, text: () => res.text() };
+    },
+    async head(key) { return fetchKey(key, "HEAD"); },
+  };
+}
+
 const CACHE_CONTROL = "public, max-age=300, s-maxage=3600, stale-while-revalidate=86400";
 
 const baseHeaders = (requestId) => ({
@@ -62,8 +81,9 @@ export async function handle(request, env, ctx) {
 
   const { keys, dirIndex } = objectKeys(mirror.mirror_host, path);
   let obj = null;
-  for (const key of keys) { obj = await env.SNAPSHOTS.get(key); if (obj) break; }
-  if (!obj && dirIndex && (await env.SNAPSHOTS.head(dirIndex))) {
+  const snapshots = store(env);
+  for (const key of keys) { obj = await snapshots.get(key); if (obj) break; }
+  if (!obj && dirIndex && (await snapshots.head(dirIndex))) {
     return done(new Response(null, { status: 308, headers: { ...h, location: `${path}/`, "cache-control": CACHE_CONTROL } }), "dir-redirect");
   }
   if (!obj) return done(errorPage(404, "Not found", "Nothing is mirrored at this address."), "missing");

@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /_snapshots/
 
 Sitemap: https://0d4y.dev/sitemap.xml

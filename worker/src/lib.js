@@ -11,7 +11,7 @@ const EXT_TYPES = { html: "text/html; charset=utf-8", css: "text/css; charset=ut
   pdf: "application/pdf", webmanifest: "application/manifest+json" };
 
 export function contentTypeFor(path, stored) {
-  if (stored) return stored;
+  if (stored && !/octet-stream/i.test(stored)) return stored;
   const m = /\.([a-z0-9]+)$/i.exec(path);
   return (m && EXT_TYPES[m[1].toLowerCase()]) || "application/octet-stream";
 }

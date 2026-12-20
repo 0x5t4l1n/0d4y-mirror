@@ -51,7 +51,7 @@ export function checkRegistry(reg) {
 export function checkWrangler(toml, registry) {
   const out = [];
   if (!/\[observability\][^[]*enabled\s*=\s*true/s.test(toml)) out.push("wrangler.toml: [observability] enabled = true is required (Workers Logs)");
-  if (!/binding\s*=\s*"SNAPSHOTS"/.test(toml)) out.push("wrangler.toml: R2 binding SNAPSHOTS is missing");
+  if (!/SNAPSHOT_ORIGIN\s*=\s*"https:\/\/0d4y\.dev\/_snapshots"/.test(toml) && !/binding\s*=\s*"SNAPSHOTS"/.test(toml)) out.push("wrangler.toml: needs SNAPSHOT_ORIGIN = https://0d4y.dev/_snapshots (or an R2 binding SNAPSHOTS)");
   if (!/binding\s*=\s*"SUPPRESSIONS"/.test(toml)) out.push("wrangler.toml: KV binding SUPPRESSIONS is missing");
   if (!/workers_dev\s*=\s*false/.test(toml)) out.push("wrangler.toml: workers_dev must be false");
   const routes = [...toml.matchAll(/pattern\s*=\s*"([^"]+)"/g)].map((m) => m[1]);
