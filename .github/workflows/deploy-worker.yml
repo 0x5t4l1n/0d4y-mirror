@@ -27,7 +27,7 @@ jobs:
         run: |
           if grep -q REPLACE_WITH worker/wrangler.toml; then echo "::error::worker/wrangler.toml still has a placeholder id"; exit 1; fi
           if [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo "::error::CLOUDFLARE_API_TOKEN secret is not set"; exit 1; fi
-      - name: Deploy the code (routes are set once and checked by validate.mjs; this token cannot edit the docs.w4nn4d13.in route)
+      - name: Deploy the code (routes are set once and checked by validate.mjs)
         working-directory: worker
         run: |
           python3 - <<'PY'
