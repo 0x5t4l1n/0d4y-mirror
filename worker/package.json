@@ -1,0 +1,10 @@
+{
+  "name": "0d4y-mirror-worker",
+  "private": true,
+  "type": "module",
+  "description": "Read-only mirror edge for *.w4nn4d13.0d4y.dev. Serves snapshots from R2.",
+  "scripts": {
+    "test": "node --test ../tests/*.mjs",
+    "dry-run": "npx --yes wrangler@4 deploy --dry-run --outdir ../.wrangler-out"
+  }
+}

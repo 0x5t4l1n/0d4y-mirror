@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" fill="none" stroke="#86d4c4" stroke-linecap="round">
+<title>Engraved seal reading read-only copy, upstream stays canonical</title>
+<defs><path id="top" d="M32 120A88 88 0 0 1 208 120"/><path id="bot" d="M22 120A98 98 0 0 0 218 120"/></defs>
+<circle cx="120" cy="120" r="116" stroke-width=".8" stroke-dasharray="1.5 3"/>
+<circle cx="120" cy="120" r="111" stroke-width="1.6"/><circle cx="120" cy="120" r="107" stroke-width=".6"/>
+<circle cx="120" cy="120" r="74" stroke-width="1.2"/><circle cx="120" cy="120" r="70" stroke-width=".6"/>
+<g fill="#86d4c4" stroke="none" font-family="Georgia,'Times New Roman',serif" font-weight="700">
+<text font-size="15" letter-spacing="3"><textPath href="#top" startOffset="50%" text-anchor="middle">READ-ONLY COPY</textPath></text>
+<text font-size="12" letter-spacing="2.2"><textPath href="#bot" startOffset="50%" text-anchor="middle">UPSTREAM STAYS CANONICAL</textPath></text>
+<circle cx="19" cy="120" r="2.4"/><circle cx="221" cy="120" r="2.4"/>
+<text x="120" y="130" text-anchor="middle" font-size="31" font-style="italic" letter-spacing="2">Copy</text>
+<text x="120" y="154" text-anchor="middle" font-size="12" font-family="Consolas,'Courier New',monospace" font-weight="400" letter-spacing="1">0d4y.dev</text></g>
+<path d="M84 100H156M84 163H156" stroke-width=".8"/>
+</svg>

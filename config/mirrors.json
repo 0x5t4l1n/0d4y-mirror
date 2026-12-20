@@ -1,0 +1,36 @@
+{
+  "$comment": "The registry. One entry per mirror. mirror_host rule: <sub>.w4nn4d13.in maps to <sub>-w4nn4d13.0d4y.dev (one label deep, so the free Cloudflare certificate covers it); the root w4nn4d13.in maps to w4nn4d13.0d4y.dev. status: active (served by the Worker, linked on the landing page) or planned (listed without links, Worker answers 404). After editing run: python scripts/render_landing.py",
+  "schema_version": 1,
+  "updated": "2026-12-20",
+  "defaults": {
+    "deny": ["/admin", "/api", "/login", "/logout", "/account", "/wp-admin", "/wp-login.php", "/cdn-cgi", "/.git", "/.env", "/private", "/auth", "/oauth"],
+    "max_pages": 800,
+    "max_file_bytes": 5242880,
+    "fetch_timeout_ms": 15000,
+    "retries": 3
+  },
+  "mirrors": [
+    {
+      "name": "w4nn4d13",
+      "upstream_host": "w4nn4d13.in",
+      "mirror_host": "w4nn4d13.0d4y.dev",
+      "description": "Security research, vulnerability write-ups and CVE disclosures.",
+      "status": "active",
+      "added": "2026-12-20",
+      "sync": { "schedule": "0 */6 * * *", "sitemap": "/sitemap-index.xml" },
+      "allow": ["/"],
+      "deny": []
+    },
+    {
+      "name": "advisory",
+      "upstream_host": "advisory.w4nn4d13.in",
+      "mirror_host": "advisory-w4nn4d13.0d4y.dev",
+      "description": "Published security advisories and CVE records.",
+      "status": "planned",
+      "added": "2026-12-20",
+      "sync": { "schedule": "0 */6 * * *", "sitemap": "/sitemap.xml" },
+      "allow": ["/"],
+      "deny": []
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+name: Sync mirrors
+# Crawls each active mirror's upstream, then publishes only the changed files to R2 and the takedown list to KV.
+# Needs repository secrets CLOUDFLARE_API_TOKEN (R2 edit, Workers KV edit) and CLOUDFLARE_ACCOUNT_ID, and variables R2_BUCKET and KV_NAMESPACE_ID.
+# Without the secrets the job still crawls and reports, and publishes nothing.
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  repository_dispatch:
+    types: [upstream-updated]
+  workflow_dispatch:
+    inputs:
+      host: { description: "Only this mirror_host (empty = all active)", required: false, default: "" }
+      force: { description: "Publish even if nothing changed", type: boolean, default: false }
+permissions:
+  contents: read
+concurrency:
+  group: sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      R2_BUCKET: ${{ vars.R2_BUCKET }}
+      KV_NAMESPACE_ID: ${{ vars.KV_NAMESPACE_ID }}
+      MIRROR_TRIGGER: ${{ github.event_name }}
+      MIRROR_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node scripts/validate.mjs
+      - name: Sync (publishes only when the Cloudflare secrets are set)
+        run: |
+          args="--out dist"
+          if [ -n "${{ github.event.inputs.host }}" ]; then args="$args --host ${{ github.event.inputs.host }}"; fi
+          if [ "${{ github.event.inputs.force }}" = "true" ]; then args="$args --force"; fi
+          if [ -n "$CLOUDFLARE_API_TOKEN" ]; then args="$args --publish"; else echo "::warning::No CLOUDFLARE_API_TOKEN secret: crawling only, nothing is published"; fi
+          node scripts/sync-mirrors.mjs $args
+      - name: Keep the run's summaries
+        uses: actions/upload-artifact@v4
+        with: { name: sync-logs, path: dist/logs, retention-days: 30 }

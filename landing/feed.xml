@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>0d4y.dev: mirror directory</title>
+<link>https://0d4y.dev/</link>
+<description>New read-only mirrors listed on 0d4y.dev.</description>
+<language>en</language>
+<lastBuildDate>Sun, 20 Dec 2026 00:00:00 +0000</lastBuildDate>
+<atom:link href="https://0d4y.dev/feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>New mirror: w4nn4d13.0d4y.dev</title>
+<link>https://w4nn4d13.0d4y.dev/</link>
+<guid isPermaLink="false">mirror:w4nn4d13.0d4y.dev</guid>
+<pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
+<description>w4nn4d13: Security research, vulnerability write-ups and CVE disclosures. Read-only copy of https://w4nn4d13.in/.</description>
+</item>
+</channel>
+</rss>

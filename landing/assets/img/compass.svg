@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 260" width="260" height="260" fill="none" stroke="#86d4c4" stroke-linecap="round" stroke-linejoin="round">
+<title>Engraving of a compass rose</title>
+<circle cx="130" cy="130" r="104" stroke-width="1.4"/><circle cx="130" cy="130" r="100" stroke-width=".6"/><circle cx="130" cy="130" r="66" stroke-width=".8"/>
+<path d="M130 30L130 36" stroke-width=".6"/>
+<path d="M139.8 30.48L139.61 32.47" stroke-width=".6"/>
+<path d="M149.51 31.92L149.12 33.88" stroke-width=".6"/>
+<path d="M159.03 34.31L158.45 36.22" stroke-width=".6"/>
+<path d="M168.27 37.61L166.74 41.31" stroke-width=".6"/>
+<path d="M177.14 41.81L176.2 43.57" stroke-width=".6"/>
+<path d="M185.56 46.85L184.45 48.52" stroke-width=".6"/>
+<path d="M193.44 52.7L192.17 54.24" stroke-width=".6"/>
+<path d="M200.71 59.29L196.47 63.53" stroke-width=".6"/>
+<path d="M207.3 66.56L205.76 67.83" stroke-width=".6"/>
+<path d="M213.15 74.44L211.48 75.55" stroke-width=".6"/>
+<path d="M218.19 82.86L216.43 83.8" stroke-width=".6"/>
+<path d="M222.39 91.73L218.69 93.26" stroke-width=".6"/>
+<path d="M225.69 100.97L223.78 101.55" stroke-width=".6"/>
+<path d="M228.08 110.49L226.12 110.88" stroke-width=".6"/>
+<path d="M229.52 120.2L227.53 120.39" stroke-width=".6"/>
+<path d="M230 130L224 130" stroke-width=".6"/>
+<path d="M229.52 139.8L227.53 139.61" stroke-width=".6"/>
+<path d="M228.08 149.51L226.12 149.12" stroke-width=".6"/>
+<path d="M225.69 159.03L223.78 158.45" stroke-width=".6"/>
+<path d="M222.39 168.27L218.69 166.74" stroke-width=".6"/>
+<path d="M218.19 177.14L216.43 176.2" stroke-width=".6"/>
+<path d="M213.15 185.56L211.48 184.45" stroke-width=".6"/>
+<path d="M207.3 193.44L205.76 192.17" stroke-width=".6"/>
+<path d="M200.71 200.71L196.47 196.47" stroke-width=".6"/>
+<path d="M193.44 207.3L192.17 205.76" stroke-width=".6"/>
+<path d="M185.56 213.15L184.45 211.48" stroke-width=".6"/>
+<path d="M177.14 218.19L176.2 216.43" stroke-width=".6"/>
+<path d="M168.27 222.39L166.74 218.69" stroke-width=".6"/>
+<path d="M159.03 225.69L158.45 223.78" stroke-width=".6"/>
+<path d="M149.51 228.08L149.12 226.12" stroke-width=".6"/>
+<path d="M139.8 229.52L139.61 227.53" stroke-width=".6"/>
+<path d="M130 230L130 224" stroke-width=".6"/>
+<path d="M120.2 229.52L120.39 227.53" stroke-width=".6"/>
+<path d="M110.49 228.08L110.88 226.12" stroke-width=".6"/>
+<path d="M100.97 225.69L101.55 223.78" stroke-width=".6"/>
+<path d="M91.73 222.39L93.26 218.69" stroke-width=".6"/>
+<path d="M82.86 218.19L83.8 216.43" stroke-width=".6"/>
+<path d="M74.44 213.15L75.55 211.48" stroke-width=".6"/>
+<path d="M66.56 207.3L67.83 205.76" stroke-width=".6"/>
+<path d="M59.29 200.71L63.53 196.47" stroke-width=".6"/>
+<path d="M52.7 193.44L54.24 192.17" stroke-width=".6"/>
+<path d="M46.85 185.56L48.52 184.45" stroke-width=".6"/>
+<path d="M41.81 177.14L43.57 176.2" stroke-width=".6"/>
+<path d="M37.61 168.27L41.31 166.74" stroke-width=".6"/>
+<path d="M34.31 159.03L36.22 158.45" stroke-width=".6"/>
+<path d="M31.92 149.51L33.88 149.12" stroke-width=".6"/>
+<path d="M30.48 139.8L32.47 139.61" stroke-width=".6"/>
+<path d="M30 130L36 130" stroke-width=".6"/>
+<path d="M30.48 120.2L32.47 120.39" stroke-width=".6"/>
+<path d="M31.92 110.49L33.88 110.88" stroke-width=".6"/>
+<path d="M34.31 100.97L36.22 101.55" stroke-width=".6"/>
+<path d="M37.61 91.73L41.31 93.26" stroke-width=".6"/>
+<path d="M41.81 82.86L43.57 83.8" stroke-width=".6"/>
+<path d="M46.85 74.44L48.52 75.55" stroke-width=".6"/>
+<path d="M52.7 66.56L54.24 67.83" stroke-width=".6"/>
+<path d="M59.29 59.29L63.53 63.53" stroke-width=".6"/>
+<path d="M66.56 52.7L67.83 54.24" stroke-width=".6"/>
+<path d="M74.44 46.85L75.55 48.52" stroke-width=".6"/>
+<path d="M82.86 41.81L83.8 43.57" stroke-width=".6"/>
+<path d="M91.73 37.61L93.26 41.31" stroke-width=".6"/>
+<path d="M100.97 34.31L101.55 36.22" stroke-width=".6"/>
+<path d="M110.49 31.92L110.88 33.88" stroke-width=".6"/>
+<path d="M120.2 30.48L120.39 32.47" stroke-width=".6"/>
+<path d="M130 130L130 34L117.98 117.98Z" fill="#86d4c4" stroke-width=".8"/>
+<path d="M130 130L130 34L142.02 117.98Z" stroke-width=".8"/>
+<path d="M130 130L226 130L142.02 117.98Z" fill="#86d4c4" stroke-width=".8"/>
+<path d="M130 130L226 130L142.02 142.02Z" stroke-width=".8"/>
+<path d="M130 130L130 226L142.02 142.02Z" fill="#86d4c4" stroke-width=".8"/>
+<path d="M130 130L130 226L117.98 142.02Z" stroke-width=".8"/>
+<path d="M130 130L34 130L117.98 142.02Z" fill="#86d4c4" stroke-width=".8"/>
+<path d="M130 130L34 130L117.98 117.98Z" stroke-width=".8"/>
+<path d="M130 130L176.67 83.33L130 118Z" fill="#86d4c4" stroke-width=".8"/>
+<path d="M130 130L176.67 83.33L142 130Z" stroke-width=".8"/>
+<path d="M130 130L176.67 176.67L142 130Z" fill="#86d4c4" stroke-width=".8"/>
+<path d="M130 130L176.67 176.67L130 142Z" stroke-width=".8"/>
+<path d="M130 130L83.33 176.67L130 142Z" fill="#86d4c4" stroke-width=".8"/>
+<path d="M130 130L83.33 176.67L118 130Z" stroke-width=".8"/>
+<path d="M130 130L83.33 83.33L118 130Z" fill="#86d4c4" stroke-width=".8"/>
+<path d="M130 130L83.33 83.33L130 118Z" stroke-width=".8"/>
+<circle cx="130" cy="130" r="4" fill="#0e1117" stroke-width="1"/>
+<text x="130" y="16" text-anchor="middle" font-family="Georgia,serif" font-size="14" font-weight="700" fill="#86d4c4" stroke="none">N</text>
+<text x="249" y="135" text-anchor="middle" font-family="Georgia,serif" font-size="14" font-weight="700" fill="#86d4c4" stroke="none">E</text>
+<text x="130" y="254" text-anchor="middle" font-family="Georgia,serif" font-size="14" font-weight="700" fill="#86d4c4" stroke="none">S</text>
+<text x="11" y="135" text-anchor="middle" font-family="Georgia,serif" font-size="14" font-weight="700" fill="#86d4c4" stroke="none">W</text>
+</svg>

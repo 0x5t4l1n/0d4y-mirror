@@ -1,0 +1,31 @@
+name: Deploy mirror Worker
+# Deploys the single Worker named 0d4y-mirror. Its routes are checked by scripts/validate.mjs so they can never match the app host.
+on:
+  push:
+    branches: [main]
+    paths: ["worker/**", "config/mirrors.json", ".github/workflows/deploy-worker.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: deploy-worker
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node scripts/validate.mjs
+      - run: node --test tests/*.mjs
+      - name: Refuse to deploy with placeholder bindings
+        run: |
+          if grep -q REPLACE_WITH worker/wrangler.toml; then echo "::error::worker/wrangler.toml still has a placeholder id"; exit 1; fi
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo "::error::CLOUDFLARE_API_TOKEN secret is not set"; exit 1; fi
+      - name: Deploy
+        working-directory: worker
+        run: npx --yes wrangler@4 deploy

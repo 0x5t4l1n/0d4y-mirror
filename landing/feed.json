@@ -1,0 +1,18 @@
+{
+  "version": "https://jsonfeed.org/version/1.1",
+  "title": "0d4y.dev: mirror directory",
+  "home_page_url": "https://0d4y.dev/",
+  "feed_url": "https://0d4y.dev/feed.json",
+  "description": "New read-only mirrors listed on 0d4y.dev.",
+  "language": "en",
+  "items": [
+    {
+      "id": "mirror:w4nn4d13.0d4y.dev",
+      "url": "https://w4nn4d13.0d4y.dev/",
+      "external_url": "https://w4nn4d13.in/",
+      "title": "New mirror: w4nn4d13.0d4y.dev",
+      "content_text": "w4nn4d13: Security research, vulnerability write-ups and CVE disclosures. Read-only copy of https://w4nn4d13.in/.",
+      "date_published": "2026-12-20T00:00:00Z"
+    }
+  ]
+}

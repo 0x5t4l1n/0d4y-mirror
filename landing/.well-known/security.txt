@@ -1,0 +1,5 @@
+Contact: mailto:support@0d4y.dev
+Expires: 2027-12-20T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://0d4y.dev/.well-known/security.txt
+Policy: https://0d4y.dev/policies/#disclosure

@@ -1,13 +1,24 @@
 # 0d4y-mirror
 
-Automated, read-only mirror of https://w4nn4d13.in, published at https://w4nn4d13.0d4y.dev.
+Source for **0d4y.dev**: the landing page (GitHub Pages) and the read-only mirrors of selected sites (Cloudflare Worker + R2).
 
-- `index.html`: static landing/notice page with the mirror badge
-- `assets/mirror-badge.*`: the reusable badge (HTML, CSS, JS)
-- `scripts/mirror_sync.py`: crawls the upstream sitemap, rebuilds `_site/`, writes `mirror-manifest.json`
-- `scripts/guard.py`: pre-deploy isolation check
-- `.github/workflows/sync-mirror.yml`: schedule, dispatch and push triggers; deploys to GitHub Pages
-- `mirror-manifest.schema.json`, `mirror-manifest.example.json`: manifest format
-- `docs/HOSTING.md`: hosting, routing, isolation and SEO notes
+| Path | What it is |
+| --- | --- |
+| `landing/` | Static site for `0d4y.dev`, `/policies/`, `/removal/`, feeds and SEO files. Served by GitHub Pages. |
+| `config/mirrors.json` | The registry: upstream host, mirror host, status, allow/deny rules, sync settings. |
+| `config/suppressions.json` | Takedowns (410) decided after a removal request. |
+| `worker/` | Cloudflare Worker `0d4y-mirror` (routing, snapshot serving, canonical enforcement, logs). |
+| `scripts/sync-mirrors.mjs` | Crawl, hash, write manifests and publish changed snapshots to R2. |
+| `scripts/validate.mjs` | CI guardrails (registry, routes, CNAME, isolation). |
+| `scripts/render_landing.py` | Regenerates the mirror directory, feeds and sitemap of the landing page from the registry. |
 
-Local run: `python scripts/mirror_sync.py --out _site --previous ""`, then `python scripts/guard.py _site` and `python -m unittest discover -s tests`.
+```
+node scripts/validate.mjs                      # guardrails
+node --test tests/*.mjs                        # Worker, sync, validation tests
+python -I -m unittest discover -s tests -p "test_landing.py"
+node scripts/sync-mirrors.mjs --out dist       # crawl without publishing
+node scripts/dev-preview.mjs                   # run the real Worker handler over dist on http://127.0.0.1:8006/
+```
+
+Design, host mapping, setup and the takedown procedure: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+`app.0d4y.dev` is a separate project and is never touched by anything in this repository.

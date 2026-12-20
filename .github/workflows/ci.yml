@@ -1,0 +1,28 @@
+name: CI
+# Validates the registry, the Worker config, the landing page and the guardrails. Deploys nothing.
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Registry, routes, CNAME and isolation guard
+        run: node scripts/validate.mjs
+      - name: Worker, sync and validation tests
+        run: node --test tests/*.mjs
+      - name: Landing page tests and checks
+        run: |
+          python -I scripts/render_landing.py --check
+          python -I scripts/check_landing.py
+          python -I -m unittest discover -s tests -p "test_landing.py"
+      - name: Worker bundles (dry run, nothing is deployed)
+        working-directory: worker
+        run: npx --yes wrangler@4 deploy --dry-run --outdir ../.wrangler-out

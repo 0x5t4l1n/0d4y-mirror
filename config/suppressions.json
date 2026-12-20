@@ -1,0 +1,4 @@
+{
+  "$comment": "Takedowns decided after a request to the support address. Each entry hides one path (or a path prefix ending in /*) of one upstream host: the Worker answers 410 and the sync skips it. Upstream sites are never changed. The sync job pushes this list to the Workers KV namespace, and a takedown can also be written to KV directly for an immediate effect. Entry: {\"host\":\"w4nn4d13.in\",\"path\":\"/posts/example/\",\"status\":410,\"reason\":\"short note\",\"date\":\"YYYY-MM-DD\"}",
+  "suppressions": []
+}

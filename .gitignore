@@ -1,3 +1,5 @@
-_site/
+dist/
+.wrangler-out/
+node_modules/
 __pycache__/
-*.pyc
+_site/
