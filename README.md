@@ -1,6 +1,6 @@
 # 0d4y-mirror
 
-Source for **0d4y.dev**: the landing page (GitHub Pages) and the read-only mirrors of selected sites (Cloudflare Worker + R2).
+Source for **0d4y.dev**: the landing page (GitHub Pages) and the read-only mirrors of selected sites (Cloudflare Worker, free tier).
 
 | Path | What it is |
 | --- | --- |
@@ -8,7 +8,7 @@ Source for **0d4y.dev**: the landing page (GitHub Pages) and the read-only mirro
 | `config/mirrors.json` | The registry: upstream host, mirror host, status, allow/deny rules, sync settings. |
 | `config/suppressions.json` | Takedowns (410) decided after a removal request. |
 | `worker/` | Cloudflare Worker `0d4y-mirror` (routing, snapshot serving, canonical enforcement, logs). |
-| `scripts/sync-mirrors.mjs` | Crawl, hash, write manifests and publish changed snapshots to R2. |
+| `scripts/sync-mirrors.mjs` | Crawl, hash, write manifests and write the snapshots that the Pages site publishes. |
 | `scripts/validate.mjs` | CI guardrails (registry, routes, CNAME, isolation). |
 | `scripts/render_landing.py` | Regenerates the mirror directory, feeds and sitemap of the landing page from the registry. |
 

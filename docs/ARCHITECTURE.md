@@ -5,9 +5,9 @@ One repository, two serving paths, one registry.
 ```
                        config/mirrors.json  (the registry)
                       /                    \
-  GitHub Pages (landing/)                Cloudflare Worker (worker/)
+  GitHub Pages (landing/ + snapshots)    Cloudflare Worker (worker/)
   0d4y.dev, /policies/, /removal/        w4nn4d13.0d4y.dev, <sub>-w4nn4d13.0d4y.dev
-  static, no mirrored content            read-only snapshots from R2, takedown list in KV
+  static, no mirrored content            read-only snapshots (files in this repo's Pages site), takedown list in KV
 ```
 
 ## Host mapping
@@ -26,12 +26,12 @@ The nested form `<sub>.w4nn4d13.0d4y.dev` is **not used**. Cloudflare's free Uni
 
 1. Add an entry to `config/mirrors.json` with `status: "planned"`. CI checks the host rule, uniqueness and routes.
 2. In the `0d4y.dev` DNS zone add `AAAA <mirror label> 100::` **proxied** (a Worker route only sees proxied hostnames).
-3. Set `status: "active"`, run `python scripts/render_landing.py`, merge. The landing page lists it, the Worker serves it, the sync job fills R2.
+3. Set `status: "active"`, run `python scripts/render_landing.py`, merge. The landing page lists it, the Worker serves it, the site workflow publishes its snapshot.
 
 ## Request path (Worker)
 
 host in registry and `active` -> GET/HEAD only -> path decoded and checked (no traversal, no control characters, 512 max) -> query limits ->
-allow/deny rules and hard blocks (dotfiles, CMS admin, `/cdn-cgi`) -> **takedown list (KV)** -> edge cache -> R2 snapshot -> HTML gets the exact
+allow/deny rules and hard blocks (dotfiles, CMS admin, `/cdn-cgi`) -> **takedown list (KV)** -> edge cache -> snapshot from the Pages site -> HTML gets the exact
 upstream `<link rel="canonical">` and a `Link` header -> content-type allow-list -> one JSON log line.
 
 Takedowns are checked before the cache, so a removal is immediate. Keys: `deny:<upstream_host><path>`, `deny:<upstream_host><prefix>/*`,
@@ -41,28 +41,25 @@ Takedowns are checked before the cache, so a removal is immediate. Keys: `deny:<
 
 `scripts/sync-mirrors.mjs` reads the registry, crawls the sitemap (fallback: the home page) with timeouts, three tries and exponential backoff,
 stays on the upstream host, skips denied and suppressed paths, caps pages and file sizes, strips the upstream analytics beacon, decodes obfuscated
-e-mail addresses, injects the mirror badge and the canonical link, hashes every file (SHA-256), writes `mirror-manifest.json` and publishes only
-changed objects. It refuses to publish an empty mirror, or one with more than 10% of its pages missing.
+e-mail addresses, injects the mirror badge and the canonical link, hashes every file (SHA-256) and writes `mirror-manifest.json`. The site workflow then deploys the files as `/_snapshots/<mirror_host>/` of the Pages site. It refuses to publish an empty mirror, or one with more than 10% of its pages missing.
 
 ## Logs
 
 - Workers Logs (`[observability]` in `wrangler.toml`): one JSON line per request with `timestamp, mirror_host, upstream_host, path, method, status,
   cache_status, content_hash, latency_ms, request_id, reason, ip_hash, country`. The IP is never stored, only a daily-salted hash (`LOG_SALT` secret).
-- R2 `logs/YYYY-MM-DD/<mirror_host>.jsonl`: one summary line per sync run (pages, files, warnings, errors, changed counts, duration).
+- `dist/logs/YYYY-MM-DD/<mirror_host>.jsonl` (kept as a workflow artifact): one summary line per sync run (pages, files, warnings, errors, changed counts, duration).
 
 ## One-time setup
 
+Free tier only: no R2, no paid plan.
+
 ```
-npx wrangler r2 bucket create 0d4y-mirror-snapshots
 npx wrangler kv namespace create SUPPRESSIONS      # put the id into worker/wrangler.toml
-npx wrangler secret put LOG_SALT                   # inside worker/
+npx wrangler secret put LOG_SALT                   # optional, inside worker/
 ```
 
-Repository secrets: `CLOUDFLARE_API_TOKEN` (R2 edit, Workers KV edit, Workers Scripts edit, Workers Routes edit on the `0d4y.dev` zone),
-`CLOUDFLARE_ACCOUNT_ID`. Variables: `R2_BUCKET`, `KV_NAMESPACE_ID`.
-
-Cut-over for `w4nn4d13.0d4y.dev`: replace its GitHub Pages CNAME with a proxied `AAAA 100::`, deploy the Worker, run the sync job once, then remove the
-old Pages site for that host.
+Repository secrets for the Worker deploy workflow: `CLOUDFLARE_API_TOKEN` (Workers Scripts, Workers KV, Workers Routes on the `0d4y.dev` zone) and
+`CLOUDFLARE_ACCOUNT_ID`. Every mirror hostname needs a proxied `AAAA <label> 100::` record.
 
 ## Isolation
 

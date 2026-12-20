@@ -1,11 +1,12 @@
 name: Build and deploy 0d4y.dev
-# One Pages site for the whole repository: the landing page at the root and the crawled mirror snapshots under /_snapshots/<mirror_host>/.
+# One Pages site for the whole repository: the landing page at the root, the MkDocs documentation under /docs/ (also served at docs.w4nn4d13.in by the Worker),
+# the status page under /status/ and the crawled mirror snapshots under /_snapshots/<mirror_host>/.
 # The Cloudflare Worker (worker/) serves each mirror host from those snapshots. Runs on pushes, every 6 hours, on demand,
 # and when an upstream site announces an update (repository_dispatch: upstream-updated). No Cloudflare credentials are used here.
 on:
   push:
     branches: [main]
-    paths: ["landing/**", "config/**", "scripts/**", "worker/badge/**", ".github/workflows/site.yml"]
+    paths: ["landing/**", "config/**", "scripts/**", "worker/badge/**", "docs/**", "mkdocs.yml", ".github/workflows/site.yml"]
   schedule:
     - cron: "17 */6 * * *"
   repository_dispatch:
@@ -40,10 +41,16 @@ jobs:
       - name: Crawl the active mirrors
         run: node scripts/sync-mirrors.mjs --out dist
         continue-on-error: true
-      - name: Assemble the site (landing page + snapshots)
+      - name: Build the documentation (MkDocs Material)
+        run: |
+          pip install --quiet "mkdocs-material==9.8.3"
+          mkdocs build --strict -d docs-out
+      - name: Assemble the site (landing page, docs, status page, snapshots)
         run: |
           mkdir -p site/_snapshots
           cp -r landing/. site/
+          cp -r docs-out site/docs
+          node scripts/status.mjs --out site/status || echo "::warning::status page not generated"
           if [ -d dist/snapshots ]; then cp -r dist/snapshots/. site/_snapshots/; fi
           touch site/.nojekyll
           test -f site/index.html

@@ -1,0 +1,13 @@
+/* Same palette as the 0d4y.dev landing page: slate base, parchment ink, one verdigris accent. */
+:root, [data-md-color-scheme="slate"] {
+  --md-default-bg-color: #0e1117;
+  --md-default-fg-color: #efe6cf;
+  --md-default-fg-color--light: #d9c9a3;
+  --md-primary-fg-color: #151b24;
+  --md-primary-bg-color: #efe6cf;
+  --md-accent-fg-color: #86d4c4;
+  --md-typeset-a-color: #86d4c4;
+  --md-code-bg-color: #151b24;
+}
+.md-typeset h1, .md-typeset h2 { font-family: Georgia, "Source Serif 4", serif; font-weight: 600; }
+.md-typeset h2 { border-bottom: 1px solid rgba(217, 201, 163, .25); padding-bottom: .25rem; }

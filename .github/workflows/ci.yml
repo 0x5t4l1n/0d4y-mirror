@@ -23,6 +23,10 @@ jobs:
           python -I scripts/render_landing.py --check
           python -I scripts/check_landing.py
           python -I -m unittest discover -s tests -p "test_landing.py"
+      - name: Documentation builds
+        run: |
+          pip install --quiet "mkdocs-material==9.8.3"
+          mkdocs build --strict -d "$RUNNER_TEMP/docs-out"
       - name: Worker bundles (dry run, nothing is deployed)
         working-directory: worker
         run: npx --yes wrangler@4 deploy --dry-run --outdir ../.wrangler-out

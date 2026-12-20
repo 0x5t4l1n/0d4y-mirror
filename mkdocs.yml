@@ -1,0 +1,42 @@
+site_name: 0d4y.dev mirror docs
+site_description: "How the 0d4y.dev mirrors work: host mapping, guardrails, takedowns, logs and operations."
+site_url: https://docs.w4nn4d13.in/
+repo_url: https://github.com/0x5t4l1n/0d4y-mirror
+repo_name: 0x5t4l1n/0d4y-mirror
+edit_uri: edit/main/docs/
+copyright: "Mirrors are read-only copies. The upstream sites stay the originals."
+theme:
+  name: material
+  language: en
+  palette:
+    scheme: slate
+    primary: custom
+    accent: custom
+  font:
+    text: Source Serif 4
+    code: JetBrains Mono
+  features:
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+    - search.highlight
+extra_css:
+  - stylesheets/extra.css
+nav:
+  - Overview: index.md
+  - How it works: ARCHITECTURE.md
+  - Mirror hosts and the registry: mirrors.md
+  - Guardrails: guardrails.md
+  - Removals and takedowns: takedowns.md
+  - Logs: logs.md
+  - Operations: operations.md
+  - Status: status.md
+markdown_extensions:
+  - admonition
+  - toc:
+      permalink: true
+  - tables
+  - pymdownx.superfences
+  - pymdownx.highlight
+plugins:
+  - search
