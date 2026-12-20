@@ -1,6 +1,10 @@
 name: Deploy mirror Worker
-# Optional: deploys the single Worker named 0d4y-mirror from CI (manual only; it needs the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID secrets). Its routes are checked by scripts/validate.mjs so they can never match the app host.
+# Deploys the single Worker named 0d4y-mirror. The registry is bundled into the Worker, so it redeploys whenever config/mirrors.json or worker/ changes.
+# Needs the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID secrets. Its routes are checked by scripts/validate.mjs so they can never match the app host.
 on:
+  push:
+    branches: [main]
+    paths: ["worker/**", "config/mirrors.json", ".github/workflows/deploy-worker.yml"]
   workflow_dispatch:
 permissions:
   contents: read

@@ -33,6 +33,6 @@ entry breaks the rule, repeats a host, or points at anything outside `w4nn4d13.i
 2. Run `python scripts/render_landing.py`, then commit and push to `main`.
 3. Make sure a proxied `AAAA` record `blog-w4nn4d13` with value `100::` exists in the `0d4y.dev` DNS zone. Without it the hostname does not reach the Worker.
 
-The next scheduled run (every 6 hours) crawls the site and publishes it. A push to `main` starts one immediately.
+A push to `main` redeploys the Worker (the registry is bundled into it) and rebuilds the site, which crawls the new site and publishes it. The scheduled run (every 6 hours) keeps every mirror fresh.
 
 `status` can be `planned`: the site is listed without a link and the Worker answers 404 until you switch it to `active`.
