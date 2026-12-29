@@ -1,5 +1,5 @@
 name: Build and deploy 0d4y.dev
-# One Pages site for the whole repository: the landing page at the root, the MkDocs documentation under /docs/,
+# One Pages site for the whole domain: the website from 0x5t4l1n/0d4y.dev at the root (it replaces the landing page), the policy pages, the MkDocs documentation under /docs/,
 # the status page under /status/ and the crawled mirror snapshots under /_snapshots/<mirror_host>/.
 # The Cloudflare Worker (worker/) serves each mirror host from those snapshots. Runs on pushes, every 6 hours, on demand,
 # and when an upstream site announces an update (repository_dispatch: upstream-updated). No Cloudflare credentials are used here.
@@ -46,15 +46,25 @@ jobs:
         run: |
           pip install --quiet "mkdocs-material==9.8.3"
           mkdocs build --strict -d docs-out
-      - name: Assemble the site (landing page, docs, status page, snapshots)
+      - name: Check out the website
+        uses: actions/checkout@v4
+        with: { repository: 0x5t4l1n/0d4y.dev, path: website }
+      - name: Build the website
+        working-directory: website
+        run: |
+          npm ci --no-audit --no-fund
+          npm run mirror:sync || echo "::warning::mirror data not refreshed, using the committed copy"
+          npm run build || (sleep 20 && npm run build)
+      - name: Assemble the site (website, policy pages, docs, status page, snapshots)
         run: |
           mkdir -p site/_snapshots
           cp -r landing/. site/
+          cp -r website/out/. site/
           cp -r docs-out site/docs
           node scripts/status.mjs --out site/status || echo "::warning::status page not generated"
           if [ -d dist/snapshots ]; then cp -r dist/snapshots/. site/_snapshots/; fi
           touch site/.nojekyll
-          test -f site/index.html
+          for f in index.html tools/index.html mirror/index.html policies/index.html removal/index.html docs/index.html feed.xml CNAME; do test -f "site/$f"; done
           echo "snapshot hosts: $(ls site/_snapshots | wc -l), size: $(du -sh site | cut -f1)"
       - uses: actions/upload-artifact@v4
         with: { name: sync-logs, path: dist/logs, retention-days: 30, if-no-files-found: ignore }
