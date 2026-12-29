@@ -45,7 +45,7 @@ export function render(rows, checkedAt) {
   const up = rows.filter((r) => r.verdict === "Up").length;
   const down = rows.filter((r) => r.verdict === "Down").length;
   const headline = down === 0 ? (up === rows.length ? "All mirrors are up" : "Mirrors are up, some upstreams are down") : `${down} mirror${down === 1 ? " is" : "s are"} down`;
-  const body = rows.map((r) => `<tr><th scope="row"><a href="https://${esc(r.mirror_host)}/">${esc(r.mirror_host)}</a></th>
+  const body = rows.map((r) => `<tr><th scope="row"><a href="${r.mirror.ok ? `https://${esc(r.mirror_host)}/` : `/copies/${esc(r.mirror_host)}/`}">${esc(r.mirror_host)}</a></th>
 <td class="${r.verdict === "Down" ? "bad" : r.verdict === "Up" ? "good" : "warn"}">${esc(r.verdict)}</td>
 <td>${r.mirror.status || "no answer"} in ${r.mirror.ms} ms</td>
 <td><a href="https://${esc(r.upstream_host)}/">${esc(r.upstream_host)}</a>: ${r.upstream.status || "no answer"}</td></tr>`).join("\n");
@@ -57,28 +57,39 @@ export function render(rows, checkedAt) {
 <title>Status: 0d4y.dev mirrors</title>
 <meta name="description" content="Live check of every 0d4y.dev mirror and its upstream site.">
 <link rel="canonical" href="https://0d4y.dev/status/">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
 <style>
-:root{color-scheme:dark}
-body{margin:0;background:#0e1117;color:#efe6cf;font:1.05rem/1.6 Georgia,"Times New Roman",serif}
-main{max-width:62rem;margin:0 auto;padding:2.5rem 1.25rem 4rem}
-a{color:#86d4c4}
-a:focus-visible{outline:2px solid #86d4c4;outline-offset:3px}
-h1{font-size:2rem;margin:.25rem 0 .5rem}
-.meta{color:#d9c9a3;margin:0 0 1.75rem}
+@font-face{font-family:"Dela Gothic One";src:url(/fonts/dela-gothic-one-latin.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Onest;src:url(/fonts/onest-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#f2ede3;color:#101114;font:1.0625rem/1.6 Onest,system-ui,sans-serif}
+header,footer{padding:0 clamp(18px,4vw,72px);background:#101114;color:#f2ede3}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:0 28px;min-height:68px;font-weight:550}
+footer{padding-block:48px}
+main{padding:72px clamp(18px,4vw,72px) 96px}
+a{color:inherit;text-underline-offset:.2em}
+header a,footer a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+footer a{text-decoration:underline}
+a:hover{text-decoration:underline;text-decoration-thickness:3px}
+a:focus-visible,.wrap:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.brand{margin-right:auto;font:1.3rem/1 "Dela Gothic One","Arial Black",sans-serif}
+h1{margin:0 0 28px;font:400 clamp(2.5rem,8vw,7.4rem)/1.05 "Dela Gothic One","Arial Black",sans-serif;letter-spacing:-.02em}
+.meta{max-width:46ch;margin:0 0 48px;font-size:1.3rem;line-height:1.35;font-weight:550}
 .wrap{overflow-x:auto}
-table{border-collapse:collapse;width:100%;min-width:42rem}
-th,td{text-align:left;padding:.55rem .75rem;border-bottom:1px solid rgba(217,201,163,.25);vertical-align:top}
-thead th{color:#d9c9a3;font-weight:600}
-.good{color:#86d4c4}.warn{color:#e6c97a}.bad{color:#f19a8e}
-footer{margin-top:2rem;color:#d9c9a3}
+table{border-collapse:collapse;width:100%;min-width:46rem}
+th,td{padding:14px 12px;border-top:2px solid #101114;text-align:left;vertical-align:top}
+tbody tr:last-child>*{border-bottom:2px solid #101114}
+tbody tr:hover{background:#e9b44c}
+.good,.warn,.bad{font-weight:650}
+.bad{color:#b32d06}tr:hover .bad{color:#101114}
 </style>
 </head>
 <body>
+<header><a class="brand" href="/">0d4y.dev</a><a href="/tools/">Tools</a><a href="/mirror/">Mirror</a><a href="/policies/">Policies</a></header>
 <main>
-<p><a href="https://0d4y.dev/">0d4y.dev</a></p>
 <h1>${esc(headline)}</h1>
-<p class="meta">Checked ${esc(checkedAt)} by GitHub Actions. This is a point-in-time check, not a continuous monitor. ${up} of ${rows.length} fully up.</p>
-<div class="wrap">
+<p class="meta">Checked ${esc(checkedAt)} by GitHub Actions. This is a point-in-time check, not a continuous monitor. ${up} of ${rows.length} fully up.${down ? " The names of the mirrors that are down open the stored copies." : ""}</p>
+<div class="wrap" tabindex="0" role="region" aria-label="Mirror status table">
 <table>
 <thead><tr><th scope="col">Mirror</th><th scope="col">State</th><th scope="col">Mirror answer</th><th scope="col">Upstream</th></tr></thead>
 <tbody>
@@ -86,8 +97,8 @@ ${body}
 </tbody>
 </table>
 </div>
-<footer>Machine readable: <a href="status.json">status.json</a>. How the mirrors work: <a href="https://0d4y.dev/docs/">documentation</a>.</footer>
 </main>
+<footer>Machine readable: <a href="status.json">status.json</a>. How the mirrors work: <a href="/docs/">documentation</a>.</footer>
 </body>
 </html>
 `;

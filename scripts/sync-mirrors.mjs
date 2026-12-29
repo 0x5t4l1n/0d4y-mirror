@@ -51,13 +51,22 @@ export function refsFrom(path, type, data) {
   const text = data.toString("utf8");
   const out = new Set();
   if (/html/i.test(type) || path.endsWith("/")) {
-    for (const m of text.matchAll(/(?:href|src|data-src|poster)=["'](\/[^"'#?]*)/g)) out.add(m[1]);
-    for (const m of text.matchAll(/srcset=["']([^"']+)/g)) for (const p of m[1].split(",")) { const u = p.trim().split(/\s+/)[0]; if (u.startsWith("/")) out.add(u); }
+    const add = (ref) => {
+      const u = ref.trim().split(/[?#]/)[0];
+      if (u && !/^([a-z][a-z0-9+.-]*:|\/\/)/i.test(u) && URL.canParse(u, `https://x${encodeURI(path)}`)) out.add(new URL(u, `https://x${encodeURI(path)}`).pathname);
+    };
+    for (const m of text.matchAll(/\s(?:href|src|data-src|poster)=(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))/g)) add(m[1] ?? m[2] ?? m[3]);
+    for (const m of text.matchAll(/\ssrcset=["']([^"']+)/g)) for (const p of m[1].split(",")) add(p.trim().split(/\s+/)[0]);
+    // MkDocs names its search worker and index only in this JSON block.
+    const mkdocs = text.match(/<script id="__config"[^>]*>([^<]*)</);
+    if (mkdocs) try { const c = JSON.parse(mkdocs[1]); add(c.search); add(`${c.base}/search/search_index.json`); } catch { /* not the expected shape: nothing to add */ }
     for (const m of text.matchAll(new RegExp(`["'](/_[A-Za-z0-9_./-]+\\.${ASSET_EXT})["']`, "g"))) out.add(m[1]);
   } else if (path.endsWith(".css")) {
     for (const m of text.matchAll(/url\(\s*["']?([^)"']+)/g)) { const u = m[1]; if (!/^(data:|https?:|\/\/|#)/.test(u)) out.add(new URL(u.split("?")[0].split("#")[0], `https://x${path}`).pathname); }
   } else if (/\.m?js$/.test(path)) {
-    for (const m of text.matchAll(new RegExp(`["'](\\.{0,2}/[A-Za-z0-9_./-]+\\.${ASSET_EXT})["']`, "g"))) out.add(m[1].startsWith("/") ? m[1] : new URL(m[1], `https://x${path}`).pathname);
+    for (const m of text.matchAll(new RegExp(`(["'\`])(\\.{0,2}/[A-Za-z0-9_./-]+\\.${ASSET_EXT})\\1`, "g"))) out.add(m[2].startsWith("/") ? m[2] : new URL(m[2], `https://x${path}`).pathname);
+    // fetch("data/repo.json") is relative to the page, and the pages that do this sit at the root.
+    for (const m of text.matchAll(/(["'`])([A-Za-z0-9_-][A-Za-z0-9_./-]*\.json)\1/g)) out.add(`/${m[2]}`);
   }
   const decoded = [...out].map((p) => { try { return decodeURIComponent(p); } catch { return p; } });
   return new Set(decoded.filter((p) => p.startsWith("/") && !p.startsWith("//") && !p.startsWith("/cdn-cgi/") && !SKIP_PATHS.has(p) && !SKIP_RE.test(p)));
@@ -113,7 +122,9 @@ export async function syncMirror(mirror, registry, suppressed, { out, previous, 
 
   const { paths, note } = await sitemapPaths(mirror, opts);
   if (note) warnings.push(note);
-  let todo = new Set(["/", ...paths]);
+  // Only these count as failed pages below: a dead link on a page is the upstream's mistake, not a failed crawl.
+  const listed = new Set(["/", ...paths]);
+  let todo = listed;
   const seen = new Set(), files = new Map(), pageProblems = [];
   const maxPages = mirror.max_pages || d.max_pages || 800;
   let pages = 0;
@@ -131,7 +142,7 @@ export async function syncMirror(mirror, registry, suppressed, { out, previous, 
     for (const r of results) {
       if (!r) continue;
       const [p, res] = r;
-      if (res.status !== 200) { (p.endsWith("/") ? pageProblems : warnings).push(`${res.status || res.error} ${p}`); continue; }
+      if (res.status !== 200) { (listed.has(p) ? pageProblems : warnings).push(`${res.status || res.error} ${p}`); continue; }
       if (!ALLOWED_TYPES.test(res.type || "application/octet-stream")) { warnings.push(`skipped type ${res.type} ${p}`); continue; }
       const isHtml = /html/i.test(res.type);
       if (isHtml) pages++;
@@ -139,6 +150,8 @@ export async function syncMirror(mirror, registry, suppressed, { out, previous, 
       for (const ref of refsFrom(p, res.type, res.data)) if (!seen.has(ref)) todo.add(ref);
     }
   }
+  // "/docs" and "/docs/" can both be linked. A file and a folder cannot share a name, and hosts redirect the first to the second.
+  for (const rel of [...files.keys()]) if ([...files.keys()].some((other) => other.startsWith(`${rel}/`))) files.delete(rel);
   if (!pages) throw new Error(`${mirror.upstream_host}: no pages fetched, refusing to publish an empty mirror`);
   const wanted = paths.filter((p) => p.endsWith("/") || /\.html?$/.test(p)).length || 1;
   if (pageProblems.length > Math.max(3, wanted * 0.1)) throw new Error(`${mirror.upstream_host}: ${pageProblems.length} pages failed (${pageProblems.slice(0, 5).join(", ")}), refusing to publish`);
