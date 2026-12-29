@@ -51,6 +51,8 @@ jobs:
         with: { repository: 0x5t4l1n/0d4y.dev, path: website }
       - name: Build the website
         working-directory: website
+        env:
+          MIRROR_SNAPSHOTS: ${{ github.workspace }}/dist/snapshots
         run: |
           npm ci --no-audit --no-fund
           npm run mirror:sync || echo "::warning::mirror data not refreshed, using the committed copy"
